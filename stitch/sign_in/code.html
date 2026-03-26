@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sign In - ResumeMatch AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "outline-variant": "#bec9c3",
+                "on-primary-fixed-variant": "#00513e",
+                "outline": "#6f7a74",
+                "surface-container-low": "#f6f3f2",
+                "on-background": "#1c1b1b",
+                "primary-fixed-dim": "#84d6b9",
+                "surface-container": "#f0eded",
+                "tertiary-fixed-dim": "#ffb4a8",
+                "secondary-fixed-dim": "#adcebf",
+                "surface-container-highest": "#e5e2e1",
+                "on-secondary-fixed-variant": "#2f4c42",
+                "on-error": "#ffffff",
+                "primary-container": "#0f6e56",
+                "on-primary-fixed": "#002117",
+                "inverse-on-surface": "#f3f0ef",
+                "background": "#fcf9f8",
+                "tertiary-container": "#954c41",
+                "surface-dim": "#dcd9d9",
+                "secondary": "#476459",
+                "on-tertiary-container": "#ffd3cc",
+                "secondary-fixed": "#c9eadb",
+                "on-tertiary-fixed": "#3b0804",
+                "surface": "#fcf9f8",
+                "on-secondary-container": "#4d6b5f",
+                "primary-fixed": "#a0f3d4",
+                "on-primary-container": "#9aedcf",
+                "inverse-primary": "#84d6b9",
+                "surface-variant": "#e5e2e1",
+                "primary": "#005440",
+                "surface-container-high": "#eae7e7",
+                "surface-tint": "#086b53",
+                "surface-bright": "#fcf9f8",
+                "error": "#ba1a1a",
+                "error-container": "#ffdad6",
+                "on-surface-variant": "#3f4944",
+                "tertiary": "#78352b",
+                "surface-container-lowest": "#ffffff",
+                "on-tertiary-fixed-variant": "#743329",
+                "on-secondary-fixed": "#022017",
+                "on-tertiary": "#ffffff",
+                "on-primary": "#ffffff",
+                "on-error-container": "#93000a",
+                "on-secondary": "#ffffff",
+                "on-surface": "#1c1b1b",
+                "inverse-surface": "#313030",
+                "secondary-container": "#c9eadb",
+                "tertiary-fixed": "#ffdad4"
+              },
+              fontFamily: {
+                "headline": ["Inter"],
+                "body": ["Inter"],
+                "label": ["Inter"]
+              },
+              borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+            },
+          },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fcf9f8; /* background token */
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .editorial-shadow {
+            box-shadow: 0 12px 32px rgba(28, 27, 27, 0.04);
+        }
+        .primary-gradient {
+            background: linear-gradient(135deg, #005440 0%, #0f6e56 100%);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+<!-- Auth Navigation Suppression Rule: Header/Footer are simplified or hidden for Focus. 
+         Following JSON guidelines for "ResumeMatch AI" brand identity but keeping it centered. -->
+<main class="flex-grow flex items-center justify-center px-4 py-12">
+<div class="w-full max-w-[780px] flex flex-col items-center">
+<!-- App Identity Section -->
+<div class="mb-10 text-center">
+<div class="flex items-center justify-center gap-2 mb-3">
+<span class="material-symbols-outlined text-primary-container text-3xl" data-icon="description">description</span>
+<span class="text-xl font-bold text-[#0F6E56] tracking-tighter">ResumeMatch AI</span>
+</div>
+<h1 class="text-[2rem] font-medium text-on-surface tracking-tight leading-tight">Welcome back</h1>
+</div>
+<!-- Main Auth Card -->
+<div class="w-full max-w-[440px] bg-surface-container-lowest rounded-xl p-8 editorial-shadow border border-outline-variant/20">
+<!-- Social Auth -->
+<button class="w-full flex items-center justify-center gap-3 py-3 px-4 border border-outline-variant rounded-full text-on-surface font-medium hover:bg-surface-container-low transition-colors duration-200">
+<img alt="" class="w-5 h-5" data-alt="Official Google G logo in multicolored branding for OAuth authentication interface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8_Pu-h5JHa3SBIuuS6d3VoM_o4xTjH60QkffNdAeAWuKWh8lFgAKnn5kWmtRTwRQGjwr7UkQlD5UbRZ9xShe8cmqNQoUDjNdZkWbNvxBzkdYAEeVKnU_CJ3p8HKot_W1VrBndSdzUlsIq-mVWj0q-b3Yoh2bHSjV5pjot8LUyoesbbea621_tSETFGPomMlk1srENFriEPmCy8LlmO7sXeBjRCOvW4H6pyIub9vrKcOO6jfl4TCYsIJDBeFBDKVUmSs9GAmxaWxLm"/>
+<span class="text-sm tracking-tight">Sign in with Google</span>
+</button>
+<!-- Divider -->
+<div class="flex items-center gap-4 my-8">
+<div class="h-[1px] flex-grow bg-surface-container-highest"></div>
+<span class="text-[11px] font-medium uppercase tracking-wider text-outline">or</span>
+<div class="h-[1px] flex-grow bg-surface-container-highest"></div>
+</div>
+<!-- Email Form -->
+<form class="space-y-6">
+<div class="space-y-1.5">
+<label class="block text-[0.75rem] font-medium text-on-surface-variant px-1" for="email">Email Address</label>
+<input class="w-full px-4 py-3 rounded-lg bg-surface-container-low border border-transparent focus:border-primary focus:bg-surface-container-lowest focus:ring-0 transition-all text-on-surface outline-none placeholder:text-outline/50" id="email" name="email" placeholder="name@company.com" type="email"/>
+</div>
+<div class="space-y-1.5">
+<div class="flex justify-between items-center px-1">
+<label class="block text-[0.75rem] font-medium text-on-surface-variant" for="password">Password</label>
+<a class="text-[11px] font-medium uppercase tracking-wider text-primary hover:underline" href="#">Forgot?</a>
+</div>
+<div class="relative">
+<input class="w-full px-4 py-3 rounded-lg bg-surface-container-low border border-transparent focus:border-primary focus:bg-surface-container-lowest focus:ring-0 transition-all text-on-surface outline-none placeholder:text-outline/50" id="password" name="password" placeholder="••••••••" type="password"/>
+<button class="absolute right-3 top-1/2 -translate-y-1/2 text-outline-variant hover:text-outline" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="visibility">visibility</span>
+</button>
+</div>
+</div>
+<button class="w-full py-3.5 primary-gradient text-white font-semibold rounded-full shadow-lg shadow-primary-container/10 hover:opacity-90 active:scale-[0.99] transition-all duration-200 mt-2" type="submit">
+                        Sign in
+                    </button>
+</form>
+<!-- Footer Link -->
+<div class="mt-8 text-center">
+<p class="text-[13px] text-on-surface-variant">
+                        Don't have an account? 
+                        <a class="text-primary font-semibold hover:underline decoration-2 underline-offset-4 ml-1" href="#">Sign up</a>
+</p>
+</div>
+</div>
+<!-- Editorial Secondary Content (Asymmetric Breathing Room) -->
+<div class="mt-12 max-w-[440px] text-center">
+<p class="text-[11px] font-medium uppercase tracking-widest text-outline leading-relaxed">
+                    Used by professionals at the world's leading editorial frameworks and precision-driven industries.
+                </p>
+</div>
+</div>
+</main>
+<!-- Footer - Mapping from Shared Components JSON -->
+<footer class="w-full py-12 bg-[#F6F3F2] dark:bg-stone-900">
+<div class="max-w-[780px] mx-auto flex flex-col items-center gap-4 text-center">
+<span class="text-sm font-bold text-[#0F6E56]">ResumeMatch AI</span>
+<div class="flex gap-6">
+<a class="text-[11px] font-medium uppercase tracking-wider text-[#9CA3AF] hover:text-[#1C1B1B] transition-colors" href="#">Privacy Policy</a>
+<a class="text-[11px] font-medium uppercase tracking-wider text-[#9CA3AF] hover:text-[#1C1B1B] transition-colors" href="#">Terms of Service</a>
+<a class="text-[11px] font-medium uppercase tracking-wider text-[#9CA3AF] hover:text-[#1C1B1B] transition-colors" href="#">Support</a>
+</div>
+<p class="text-[11px] font-medium uppercase tracking-wider text-[#1C1B1B] dark:text-stone-300">
+                © 2024 ResumeMatch AI. Precision Editorial Framework.
+            </p>
+</div>
+</footer>
+</body></html>

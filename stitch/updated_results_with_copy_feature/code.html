@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Match Results — ResumeMatch AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "outline-variant": "#bec9c3",
+              "on-primary-fixed-variant": "#00513e",
+              "outline": "#6f7a74",
+              "surface-container-low": "#f6f3f2",
+              "on-background": "#1c1b1b",
+              "primary-fixed-dim": "#84d6b9",
+              "surface-container": "#f0eded",
+              "tertiary-fixed-dim": "#ffb4a8",
+              "secondary-fixed-dim": "#adcebf",
+              "surface-container-highest": "#e5e2e1",
+              "on-secondary-fixed-variant": "#2f4c42",
+              "on-error": "#ffffff",
+              "primary-container": "#0f6e56",
+              "on-primary-fixed": "#002117",
+              "inverse-on-surface": "#f3f0ef",
+              "background": "#fcf9f8",
+              "tertiary-container": "#954c41",
+              "surface-dim": "#dcd9d9",
+              "secondary": "#476459",
+              "on-tertiary-container": "#ffd3cc",
+              "secondary-fixed": "#c9eadb",
+              "on-tertiary-fixed": "#3b0804",
+              "surface": "#fcf9f8",
+              "on-secondary-container": "#4d6b5f",
+              "primary-fixed": "#a0f3d4",
+              "on-primary-container": "#9aedcf",
+              "inverse-primary": "#84d6b9",
+              "surface-variant": "#e5e2e1",
+              "primary": "#005440",
+              "surface-container-high": "#eae7e7",
+              "surface-tint": "#086b53",
+              "surface-bright": "#fcf9f8",
+              "error": "#ba1a1a",
+              "error-container": "#ffdad6",
+              "on-surface-variant": "#3f4944",
+              "tertiary": "#78352b",
+              "surface-container-lowest": "#ffffff",
+              "on-tertiary-fixed-variant": "#743329",
+              "on-secondary-fixed": "#022017",
+              "on-tertiary": "#ffffff",
+              "on-primary": "#ffffff",
+              "on-error-container": "#93000a",
+              "on-secondary": "#ffffff",
+              "on-surface": "#1c1b1b",
+              "inverse-surface": "#313030",
+              "secondary-container": "#c9eadb",
+              "tertiary-fixed": "#ffdad4"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body min-h-screen">
+<!-- Top Navigation (Shell Supressed for transactional focus as per rule, but following TopNavBar structure for consistency) -->
+<header class="bg-[#FCF9F8] dark:bg-stone-900 sticky top-0 z-50">
+<div class="flex justify-between items-center w-full px-8 py-4 max-w-[1280px] mx-auto">
+<div class="flex items-center gap-4">
+<button class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-on-surface">arrow_back</span>
+</button>
+<div class="flex flex-col">
+<h1 class="text-xl font-bold text-[#0F6E56] dark:text-[#A0F3D4] tracking-tighter">Senior Frontend Engineer — Stripe</h1>
+<div class="flex items-center gap-2 mt-1">
+<span class="text-[11px] font-medium uppercase tracking-wider text-outline">Oct 24, 2023</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-[10px] font-bold uppercase tracking-widest">Saved</span>
+</div>
+</div>
+</div>
+<div class="hidden md:flex gap-8 items-center font-['Inter'] font-medium text-sm tracking-tight">
+<a class="text-[#1C1B1B] dark:text-stone-400 opacity-70 hover:text-[#0F6E56] transition-colors" href="#">Dashboard</a>
+<a class="text-[#005440] dark:text-[#A0F3D4] font-semibold border-b-2 border-[#0F6E56] pb-1" href="#">Resumes</a>
+<a class="text-[#1C1B1B] dark:text-stone-400 opacity-70 hover:text-[#0F6E56] transition-colors" href="#">Job Matches</a>
+</div>
+</div>
+</header>
+<main class="max-w-[780px] mx-auto px-6 py-12 space-y-12 pb-32">
+<!-- Metrics Section: Bento-ish Layout -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Match Score -->
+<div class="bg-surface-container-lowest p-6 rounded-xl flex flex-col items-center justify-center text-center space-y-4">
+<span class="text-label-md font-medium uppercase tracking-widest text-outline">Match score</span>
+<div class="relative flex items-center justify-center">
+<svg class="w-24 h-24 transform -rotate-90">
+<circle class="text-surface-container-low" cx="48" cy="48" fill="transparent" r="40" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-[#D97706]" cx="48" cy="48" fill="transparent" r="40" stroke="currentColor" stroke-dasharray="251.2" stroke-dashoffset="70.3" stroke-width="8"></circle>
+</svg>
+<span class="absolute text-2xl font-bold text-primary">72%</span>
+</div>
+</div>
+<!-- Missing Keywords -->
+<div class="bg-surface-container-lowest p-6 rounded-xl flex flex-col items-center justify-center text-center space-y-2">
+<span class="text-label-md font-medium uppercase tracking-widest text-outline">Missing keywords</span>
+<span class="text-4xl font-bold text-error">6</span>
+<div class="w-full h-1.5 bg-error-container rounded-full overflow-hidden mt-4">
+<div class="w-2/3 h-full bg-error"></div>
+</div>
+</div>
+<!-- Bullets Rewritten -->
+<div class="bg-surface-container-lowest p-6 rounded-xl flex flex-col items-center justify-center text-center space-y-2">
+<span class="text-label-md font-medium uppercase tracking-widest text-outline">Bullets rewritten</span>
+<span class="text-4xl font-bold text-primary-container">4</span>
+<div class="w-full h-1.5 bg-primary-fixed rounded-full overflow-hidden mt-4">
+<div class="w-3/4 h-full bg-primary-container"></div>
+</div>
+</div>
+</section>
+<!-- Missing Keywords Section -->
+<section class="space-y-6">
+<h2 class="text-sm font-bold uppercase tracking-widest text-on-surface opacity-60">Missing Keywords</h2>
+<div class="flex flex-wrap gap-3">
+<span class="px-4 py-2 rounded-full border border-error/30 bg-error/5 text-error text-sm font-medium">Kubernetes</span>
+<span class="px-4 py-2 rounded-full border border-error/30 bg-error/5 text-error text-sm font-medium">TypeScript</span>
+<span class="px-4 py-2 rounded-full border border-error/30 bg-error/5 text-error text-sm font-medium">GraphQL</span>
+<span class="px-4 py-2 rounded-full border border-error/30 bg-error/5 text-error text-sm font-medium">CI/CD Pipelines</span>
+<span class="px-4 py-2 rounded-full border border-error/30 bg-error/5 text-error text-sm font-medium">Microservices</span>
+<span class="px-4 py-2 rounded-full border border-error/30 bg-error/5 text-error text-sm font-medium">AWS Lambda</span>
+</div>
+</section>
+<!-- Gap Summary Section -->
+<section class="space-y-6">
+<h2 class="text-sm font-bold uppercase tracking-widest text-on-surface opacity-60">Gap Summary</h2>
+<div class="bg-surface-container-lowest p-8 rounded-xl border-l-4 border-primary-container">
+<p class="text-on-surface leading-relaxed text-lg italic font-medium opacity-90">
+                    "While your frontend expertise is evident, the role at Stripe emphasizes distributed systems and infrastructure-as-code. Your resume lacks explicit mentions of Kubernetes and TypeScript orchestration which are central to their current stack. Bridging this semantic gap with the suggested rewrites below will significantly increase your visibility to their automated screening tools."
+                </p>
+</div>
+</section>
+<!-- Rewritten Bullets Section -->
+<section class="space-y-6">
+<h2 class="text-sm font-bold uppercase tracking-widest text-on-surface opacity-60">Rewritten Bullets</h2>
+<div class="space-y-12">
+<!-- Bullet Diff 1 -->
+<div class="space-y-4">
+<div class="p-4 rounded-lg bg-error-container/20 border-l-2 border-error">
+<span class="text-[10px] font-bold uppercase tracking-widest text-error block mb-2">Before</span>
+<p class="text-sm text-on-surface-variant">Built various web components using JavaScript and React for internal dashboards.</p>
+</div>
+<div class="p-4 rounded-lg bg-primary-fixed/20 border-l-2 border-primary-container relative"><button class="absolute top-3 right-3 p-1.5 rounded-md text-primary-container hover:bg-primary-fixed/30 transition-colors flex items-center justify-center" title="Copy rewritten bullet">
+<span class="material-symbols-outlined !text-[18px]">content_copy</span>
+</button>
+<span class="text-[10px] font-bold uppercase tracking-widest text-primary-container block mb-2">After</span>
+<p class="text-sm text-on-surface font-medium">Architected scalable UI components using <span class="bg-primary-fixed text-on-primary-fixed px-1 rounded">TypeScript</span> and React, optimizing dashboard performance for <span class="bg-primary-fixed text-on-primary-fixed px-1 rounded">distributed systems</span> monitoring.</p>
+</div>
+</div>
+<!-- Bullet Diff 2 -->
+<div class="space-y-4">
+<div class="p-4 rounded-lg bg-error-container/20 border-l-2 border-error">
+<span class="text-[10px] font-bold uppercase tracking-widest text-error block mb-2">Before</span>
+<p class="text-sm text-on-surface-variant">Worked on deploying apps to the cloud and ensuring they stayed online.</p>
+</div>
+<div class="p-4 rounded-lg bg-primary-fixed/20 border-l-2 border-primary-container relative"><button class="absolute top-3 right-3 p-1.5 rounded-md text-primary-container hover:bg-primary-fixed/30 transition-colors flex items-center justify-center" title="Copy rewritten bullet">
+<span class="material-symbols-outlined !text-[18px]">content_copy</span>
+</button>
+<span class="text-[10px] font-bold uppercase tracking-widest text-primary-container block mb-2">After</span>
+<p class="text-sm text-on-surface font-medium">Engineered robust <span class="bg-primary-fixed text-on-primary-fixed px-1 rounded">CI/CD pipelines</span> for cloud-native applications, leveraging <span class="bg-primary-fixed text-on-primary-fixed px-1 rounded">Kubernetes</span> for high-availability orchestration.</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Sticky Bottom Bar -->
+<div class="fixed bottom-0 left-0 right-0 bg-surface-container-lowest/80 backdrop-blur-md border-t border-surface-container">
+<div class="max-w-[780px] mx-auto px-6 py-4">
+<button class="w-full py-4 rounded-full bg-gradient-to-br from-primary to-primary-container text-white font-bold text-sm uppercase tracking-widest shadow-lg hover:opacity-90 transition-all active:scale-[0.98]">
+                Save &amp; go to dashboard
+            </button>
+</div>
+</div>
+<!-- Footer -->
+<footer class="bg-[#F6F3F2] dark:bg-stone-900 py-24 mb-20">
+<div class="max-w-[780px] mx-auto flex flex-col items-center gap-4 text-center">
+<span class="text-sm font-bold text-[#0F6E56]">ResumeMatch AI</span>
+<div class="flex gap-6">
+<a class="font-['Inter'] text-[11px] font-medium uppercase tracking-wider text-[#9CA3AF] hover:text-[#1C1B1B] transition-colors" href="#">Privacy Policy</a>
+<a class="font-['Inter'] text-[11px] font-medium uppercase tracking-wider text-[#9CA3AF] hover:text-[#1C1B1B] transition-colors" href="#">Terms of Service</a>
+<a class="font-['Inter'] text-[11px] font-medium uppercase tracking-wider text-[#9CA3AF] hover:text-[#1C1B1B] transition-colors" href="#">Support</a>
+</div>
+<p class="font-['Inter'] text-[11px] font-medium uppercase tracking-wider text-[#9CA3AF] mt-4">© 2024 ResumeMatch AI. Precision Editorial Framework.</p>
+</div>
+</footer>
+</body></html>

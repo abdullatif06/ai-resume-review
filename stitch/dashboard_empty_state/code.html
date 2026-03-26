@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dashboard - ResumeMatch AI</title>
+<!-- Inter Font -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-background": "#1c1b1b",
+              "surface-container-low": "#f6f3f2",
+              "outline": "#6f7a74",
+              "inverse-on-surface": "#f3f0ef",
+              "surface-bright": "#fcf9f8",
+              "tertiary-container": "#954c41",
+              "tertiary": "#78352b",
+              "on-secondary": "#ffffff",
+              "inverse-primary": "#84d6b9",
+              "inverse-surface": "#313030",
+              "tertiary-fixed-dim": "#ffb4a8",
+              "tertiary-fixed": "#ffdad4",
+              "on-error": "#ffffff",
+              "on-surface": "#1c1b1b",
+              "surface-variant": "#e5e2e1",
+              "on-secondary-fixed-variant": "#2f4c42",
+              "surface-container": "#f0eded",
+              "surface-tint": "#086b53",
+              "secondary-fixed": "#c9eadb",
+              "primary-fixed-dim": "#84d6b9",
+              "outline-variant": "#bec9c3",
+              "on-tertiary-fixed-variant": "#743329",
+              "on-primary": "#ffffff",
+              "background": "#fcf9f8",
+              "secondary": "#476459",
+              "primary-container": "#0f6e56",
+              "error": "#ba1a1a",
+              "surface": "#fcf9f8",
+              "on-error-container": "#93000a",
+              "secondary-fixed-dim": "#adcebf",
+              "on-tertiary-fixed": "#3b0804",
+              "surface-container-highest": "#e5e2e1",
+              "primary": "#005440",
+              "surface-container-high": "#eae7e7",
+              "secondary-container": "#c9eadb",
+              "on-secondary-container": "#4d6b5f",
+              "on-secondary-fixed": "#022017",
+              "error-container": "#ffdad6",
+              "surface-container-lowest": "#ffffff",
+              "on-surface-variant": "#3f4944",
+              "on-tertiary": "#ffffff",
+              "primary-fixed": "#a0f3d4",
+              "surface-dim": "#dcd9d9",
+              "on-primary-fixed": "#002117",
+              "on-primary-container": "#9aedcf",
+              "on-primary-fixed-variant": "#00513e"
+            },
+            fontFamily: {
+              "headline": ["Inter", "sans-serif"],
+              "body": ["Inter", "sans-serif"],
+              "label": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: #fcf9f8; /* background token */
+      }
+    </style>
+</head>
+<body class="text-on-surface antialiased">
+<!-- TopNavBar -->
+<header class="bg-[#F6F3F2] dark:bg-neutral-900 sticky top-0 z-50">
+<nav class="flex justify-between items-center px-8 py-4 w-full max-w-[1280px] mx-auto font-['Inter'] antialiased tracking-tight">
+<div class="text-xl font-medium tracking-tighter text-[#0F6E56] dark:text-[#A0F3D4]">
+                ResumeMatch AI
+            </div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-[#0F6E56] dark:text-[#A0F3D4] font-semibold border-b-2 border-[#0F6E56] pb-1 cursor-pointer active:scale-95 transition-transform" href="#">Dashboard</a>
+<a class="text-neutral-500 dark:text-neutral-400 font-regular hover:text-[#0F6E56] transition-colors duration-200 cursor-pointer active:scale-95" href="#">Analyses</a>
+<a class="text-neutral-500 dark:text-neutral-400 font-regular hover:text-[#0F6E56] transition-colors duration-200 cursor-pointer active:scale-95" href="#">Templates</a>
+<a class="text-neutral-500 dark:text-neutral-400 font-regular hover:text-[#0F6E56] transition-colors duration-200 cursor-pointer active:scale-95" href="#">Settings</a>
+</div>
+<div class="flex items-center gap-6">
+<span class="text-[#0F6E56] dark:text-[#A0F3D4] text-sm font-medium cursor-pointer hover:bg-[#FFFFFF]/50 px-3 py-1 rounded transition-colors duration-200">Support</span>
+<button class="material-symbols-outlined text-neutral-500 hover:bg-[#FFFFFF]/50 p-2 rounded-full transition-colors duration-200" data-icon="notifications">notifications</button>
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center overflow-hidden border border-outline-variant/20">
+<img alt="User Profile Avatar" class="w-full h-full object-cover" data-alt="professional headshot of a person with a neutral expression in high-key studio lighting with a clean background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZlc6t4ds-Jy6e-51jjICEBrlX7_ezwYq-TMEbi0mRuZFSdrGmrgaCUBzCPJc2f5bTdhSox-PKIYkEPUOdjA9jpL5YsgdoDEVk20rvKMlggEthXDmG5_OWm1k9lkSCAKah72ZaVnK3Y_3uMzwb1hXzweDvX2IK6DaL7wPd9SNVQXcNVoHYiDvl12okElyKWulP6jkIkSf0CU5cHYa9wmcA32B1Y2xn2rlPh6Liw8qEVLckXEPock0FeujMC6EQT7KnMP97oix-TcUg"/>
+</div>
+</div>
+</nav>
+</header>
+<main class="max-w-[1280px] mx-auto px-8 py-12">
+<div class="max-w-[780px] mx-auto">
+<!-- Page Header -->
+<header class="mb-10">
+<h1 class="text-[2rem] font-medium tracking-tight text-on-surface mb-1">Your analyses</h1>
+<p class="text-on-surface-variant/70 text-lg">Track your job application progress</p>
+</header>
+<!-- Stat Cards Row -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-12">
+<!-- Total Analyses -->
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/10">
+<p class="text-xs font-medium text-on-surface-variant uppercase tracking-wider mb-2">Total analyses</p>
+<p class="text-2xl font-semibold text-on-surface/40">0</p>
+</div>
+<!-- Average Score -->
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/10">
+<p class="text-xs font-medium text-on-surface-variant uppercase tracking-wider mb-2">Average score</p>
+<p class="text-2xl font-semibold text-on-surface/40">--</p>
+</div>
+<!-- Best Match -->
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/10">
+<p class="text-xs font-medium text-on-surface-variant uppercase tracking-wider mb-2">Best match</p>
+<p class="text-2xl font-semibold text-on-surface/40">--</p>
+</div>
+</div>
+<!-- Main Empty State Area -->
+<div class="bg-surface-container-lowest rounded-xl py-24 px-8 flex flex-col items-center justify-center text-center shadow-[0_12px_32px_rgba(28,27,27,0.02)] border border-outline-variant/5">
+<!-- Illustration Placeholder -->
+<div class="w-24 h-24 mb-6 rounded-full bg-surface-container-low flex items-center justify-center text-primary/30">
+<span class="material-symbols-outlined text-5xl" data-icon="manage_search">manage_search</span>
+</div>
+<h2 class="text-lg font-bold text-on-surface mb-2">No analyses yet</h2>
+<p class="text-sm text-on-surface-variant/80 mb-8 max-w-[280px]">Upload your resume to get started</p>
+<!-- CTA Button -->
+<button class="inline-flex items-center px-8 py-3.5 bg-gradient-to-br from-[#005440] to-[#0F6E56] text-white rounded-full font-medium text-base shadow-lg shadow-primary/10 hover:opacity-90 active:scale-95 transition-all duration-200">
+<span class="material-symbols-outlined mr-2 text-xl" data-icon="add">add</span>
+                    Start new analysis
+                </button>
+</div>
+<!-- Subtle AI Context Layer -->
+<div class="mt-16 text-center">
+<div class="inline-flex items-center gap-2 px-4 py-2 bg-primary-fixed/30 rounded-full border border-primary-fixed/20">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="auto_awesome" data-weight="fill" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="text-xs font-medium text-on-primary-fixed-variant">AI-driven precision for your next career move.</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-[#FCF9F8] dark:bg-neutral-950 py-12 px-8 mt-16">
+<div class="flex flex-col md:flex-row justify-between items-center w-full max-w-[780px] mx-auto opacity-80 gap-6 text-xs font-['Inter'] text-neutral-500 dark:text-neutral-400">
+<div class="order-2 md:order-1">
+                © 2024 ResumeMatch AI. Precision Editorial Intelligence.
+            </div>
+<div class="flex gap-6 order-1 md:order-2">
+<a class="hover:text-[#0F6E56] dark:hover:text-[#A0F3D4] transition-colors inline-block" href="#">Privacy Policy</a>
+<a class="hover:text-[#0F6E56] dark:hover:text-[#A0F3D4] transition-colors inline-block" href="#">Terms of Service</a>
+<a class="hover:text-[#0F6E56] dark:hover:text-[#A0F3D4] transition-colors inline-block" href="#">Cookie Settings</a>
+<a class="hover:text-[#0F6E56] dark:hover:text-[#A0F3D4] transition-colors inline-block" href="#">Accessibility</a>
+</div>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>New Analysis | ResumeMatch AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "outline-variant": "#bec9c3",
+              "on-primary-fixed-variant": "#00513e",
+              "outline": "#6f7a74",
+              "surface-container-low": "#f6f3f2",
+              "on-background": "#1c1b1b",
+              "primary-fixed-dim": "#84d6b9",
+              "surface-container": "#f0eded",
+              "tertiary-fixed-dim": "#ffb4a8",
+              "secondary-fixed-dim": "#adcebf",
+              "surface-container-highest": "#e5e2e1",
+              "on-secondary-fixed-variant": "#2f4c42",
+              "on-error": "#ffffff",
+              "primary-container": "#0f6e56",
+              "on-primary-fixed": "#002117",
+              "inverse-on-surface": "#f3f0ef",
+              "background": "#fcf9f8",
+              "tertiary-container": "#954c41",
+              "surface-dim": "#dcd9d9",
+              "secondary": "#476459",
+              "on-tertiary-container": "#ffd3cc",
+              "secondary-fixed": "#c9eadb",
+              "on-tertiary-fixed": "#3b0804",
+              "surface": "#fcf9f8",
+              "on-secondary-container": "#4d6b5f",
+              "primary-fixed": "#a0f3d4",
+              "on-primary-container": "#9aedcf",
+              "inverse-primary": "#84d6b9",
+              "surface-variant": "#e5e2e1",
+              "primary": "#005440",
+              "surface-container-high": "#eae7e7",
+              "surface-tint": "#086b53",
+              "surface-bright": "#fcf9f8",
+              "error": "#ba1a1a",
+              "error-container": "#ffdad6",
+              "on-surface-variant": "#3f4944",
+              "tertiary": "#78352b",
+              "surface-container-lowest": "#ffffff",
+              "on-tertiary-fixed-variant": "#743329",
+              "on-secondary-fixed": "#022017",
+              "on-tertiary": "#ffffff",
+              "on-primary": "#ffffff",
+              "on-error-container": "#93000a",
+              "on-secondary": "#ffffff",
+              "on-surface": "#1c1b1b",
+              "inverse-surface": "#313030",
+              "secondary-container": "#c9eadb",
+              "tertiary-fixed": "#ffdad4"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .editorial-gradient {
+            background: linear-gradient(135deg, #005440 0%, #0f6e56 100%);
+        }
+        .glass-overlay {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-background font-body text-on-surface min-h-screen">
+<!-- TopNavBar (Suppressed for focused task journey per shell visibility rules, but standard TopNavBar structure applied if requested by flow) -->
+<!-- However, the prompt specifically asks for a "Back arrow + title 'New analysis'" header style for a task-focused sub-page. -->
+<nav class="sticky top-0 z-50 bg-[#FCF9F8] dark:bg-stone-900 border-none">
+<div class="flex justify-between items-center w-full px-8 py-4 max-w-[1280px] mx-auto">
+<div class="flex items-center gap-4">
+<a class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-surface-container-high transition-colors text-primary" href="#">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</a>
+<h1 class="text-xl font-bold text-[#0F6E56] dark:text-[#A0F3D4] tracking-tighter">New analysis</h1>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<span class="font-['Inter'] font-medium text-sm tracking-tight text-[#1C1B1B] dark:text-stone-400 opacity-70">ResumeMatch AI</span>
+</div>
+</div>
+</nav>
+<main class="max-w-[780px] mx-auto px-6 pt-12 pb-24">
+<!-- Step Indicator -->
+<div class="flex items-center justify-center gap-12 mb-16">
+<div class="flex items-center gap-3">
+<div class="flex items-center justify-center w-8 h-8 rounded-full bg-primary text-on-primary text-sm font-bold">1</div>
+<span class="font-semibold text-primary text-sm tracking-tight">Upload</span>
+</div>
+<div class="h-[1px] w-12 bg-outline-variant opacity-30"></div>
+<div class="flex items-center gap-3 opacity-40">
+<div class="flex items-center justify-center w-8 h-8 rounded-full bg-surface-container-highest text-on-surface-variant text-sm font-bold">2</div>
+<span class="font-medium text-on-surface-variant text-sm tracking-tight">Results</span>
+</div>
+</div>
+<section class="space-y-10">
+<!-- Upload Zone -->
+<div class="group relative flex flex-col items-center justify-center p-12 rounded-xl border-2 border-dashed border-outline-variant hover:border-primary bg-surface-container-low transition-all cursor-pointer">
+<div class="mb-6 flex items-center justify-center w-16 h-16 rounded-full bg-surface-container-lowest text-primary shadow-sm group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-4xl" data-icon="upload_file">upload_file</span>
+</div>
+<div class="text-center">
+<p class="text-lg font-medium text-on-surface mb-1">Drop your resume PDF here or click to browse</p>
+<p class="text-sm text-on-surface-variant opacity-70">PDF only, max 5MB</p>
+</div>
+<input accept=".pdf" class="absolute inset-0 opacity-0 cursor-pointer" type="file"/>
+</div>
+<!-- Job Description Form -->
+<div class="space-y-4">
+<div class="flex justify-between items-end">
+<label class="text-sm font-semibold text-on-surface-variant tracking-tight">Job description</label>
+<span class="text-[11px] font-medium uppercase tracking-wider text-outline">0 / 5000</span>
+</div>
+<div class="relative">
+<textarea class="w-full min-h-[180px] p-6 rounded-xl bg-surface-container-low border-none focus:ring-1 focus:ring-primary focus:bg-surface-container-lowest text-on-surface placeholder:text-outline-variant transition-all resize-none font-body leading-relaxed" placeholder="Paste the full job description here..."></textarea>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="pt-6 space-y-6">
+<!-- Active State -->
+<button class="editorial-gradient text-white w-full py-5 rounded-full font-semibold text-lg flex items-center justify-center gap-3 hover:shadow-lg hover:opacity-95 transition-all active:scale-[0.99]">
+                    Analyze my resume 
+                    <span class="material-symbols-outlined" data-icon="arrow_right_alt">arrow_right_alt</span>
+</button>
+<!-- Divider or Contextual Help (Editorial Style) -->
+<div class="bg-surface-container-low p-6 rounded-xl flex gap-4 items-start">
+<span class="material-symbols-outlined text-primary-container" data-icon="lightbulb" style="font-variation-settings: 'FILL' 1;">lightbulb</span>
+<p class="text-sm text-on-surface-variant leading-relaxed">
+<span class="font-bold text-primary">Pro Tip:</span> Including the full job description—including requirements and culture sections—helps our AI identify subtle keyword matches.
+                    </p>
+</div>
+<!-- Example of Loading/Disabled State (Visual Reference) -->
+<button class="bg-surface-container-highest text-on-surface-variant w-full py-5 rounded-full font-semibold text-lg flex items-center justify-center gap-3 opacity-50 cursor-not-allowed" disabled="">
+<span class="animate-spin w-5 h-5 border-2 border-on-surface-variant border-t-transparent rounded-full"></span>
+                    Processing your analysis...
+                </button>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-[#F6F3F2] dark:bg-stone-900 py-12">
+<div class="max-w-[780px] mx-auto flex flex-col items-center gap-4 text-center">
+<div class="text-sm font-bold text-[#0F6E56]">ResumeMatch AI</div>
+<div class="flex gap-6">
+<a class="font-['Inter'] text-[11px] font-medium uppercase tracking-wider text-[#9CA3AF] hover:text-[#1C1B1B] transition-colors" href="#">Privacy Policy</a>
+<a class="font-['Inter'] text-[11px] font-medium uppercase tracking-wider text-[#9CA3AF] hover:text-[#1C1B1B] transition-colors" href="#">Terms of Service</a>
+<a class="font-['Inter'] text-[11px] font-medium uppercase tracking-wider text-[#9CA3AF] hover:text-[#1C1B1B] transition-colors" href="#">Support</a>
+</div>
+<p class="font-['Inter'] text-[11px] font-medium uppercase tracking-wider text-[#1C1B1B] dark:text-stone-300">© 2024 ResumeMatch AI. Precision Editorial Framework.</p>
+</div>
+</footer>
+</body></html>

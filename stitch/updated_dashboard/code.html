@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dashboard — ResumeMatch AI</title>
+<!-- Google Fonts: Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "outline-variant": "#bec9c3",
+              "on-primary-fixed-variant": "#00513e",
+              "outline": "#6f7a74",
+              "surface-container-low": "#f6f3f2",
+              "on-background": "#1c1b1b",
+              "primary-fixed-dim": "#84d6b9",
+              "surface-container": "#f0eded",
+              "tertiary-fixed-dim": "#ffb4a8",
+              "secondary-fixed-dim": "#adcebf",
+              "surface-container-highest": "#e5e2e1",
+              "on-secondary-fixed-variant": "#2f4c42",
+              "on-error": "#ffffff",
+              "primary-container": "#0f6e56",
+              "on-primary-fixed": "#002117",
+              "inverse-on-surface": "#f3f0ef",
+              "background": "#fcf9f8",
+              "tertiary-container": "#954c41",
+              "surface-dim": "#dcd9d9",
+              "secondary": "#476459",
+              "on-tertiary-container": "#ffd3cc",
+              "secondary-fixed": "#c9eadb",
+              "on-tertiary-fixed": "#3b0804",
+              "surface": "#fcf9f8",
+              "on-secondary-container": "#4d6b5f",
+              "primary-fixed": "#a0f3d4",
+              "on-primary-container": "#9aedcf",
+              "inverse-primary": "#84d6b9",
+              "surface-variant": "#e5e2e1",
+              "primary": "#005440",
+              "surface-container-high": "#eae7e7",
+              "surface-tint": "#086b53",
+              "surface-bright": "#fcf9f8",
+              "error": "#ba1a1a",
+              "error-container": "#ffdad6",
+              "on-surface-variant": "#3f4944",
+              "tertiary": "#78352b",
+              "surface-container-lowest": "#ffffff",
+              "on-tertiary-fixed-variant": "#743329",
+              "on-secondary-fixed": "#022017",
+              "on-tertiary": "#ffffff",
+              "on-primary": "#ffffff",
+              "on-error-container": "#93000a",
+              "on-secondary": "#ffffff",
+              "on-surface": "#1c1b1b",
+              "inverse-surface": "#313030",
+              "secondary-container": "#c9eadb",
+              "tertiary-fixed": "#ffdad4"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      body {
+        font-family: 'Inter', sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .glass-card {
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(20px);
+      }
+      .primary-gradient {
+        background: linear-gradient(135deg, #005440 0%, #0f6e56 100%);
+      }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopNavBar (JSON Managed) -->
+<nav class="bg-[#FCF9F8] dark:bg-stone-900 sticky top-0 z-50">
+<div class="flex justify-between items-center w-full px-8 py-4 max-w-[1280px] mx-auto">
+<!-- Brand Logo -->
+<div class="text-xl font-bold text-[#0F6E56] dark:text-[#A0F3D4] tracking-tighter">
+                ResumeMatch AI
+            </div>
+<!-- Navigation Links (Desktop) -->
+<div class="hidden md:flex items-center gap-8 font-['Inter'] font-medium text-sm tracking-tight">
+<a class="text-[#005440] dark:text-[#A0F3D4] font-semibold border-b-2 border-[#0F6E56] pb-1 hover:text-[#0F6E56] dark:hover:text-[#A0F3D4] transition-colors duration-200" href="#">Dashboard</a>
+<a class="text-[#1C1B1B] dark:text-stone-400 opacity-70 hover:text-[#0F6E56] dark:hover:text-[#A0F3D4] transition-colors duration-200" href="#">Resumes</a>
+<a class="text-[#1C1B1B] dark:text-stone-400 opacity-70 hover:text-[#0F6E56] dark:hover:text-[#A0F3D4] transition-colors duration-200" href="#">Job Matches</a>
+<a class="text-[#1C1B1B] dark:text-stone-400 opacity-70 hover:text-[#0F6E56] dark:hover:text-[#A0F3D4] transition-colors duration-200" href="#">Settings</a>
+</div>
+<!-- Profile & Dropdown -->
+<div class="flex items-center gap-3">
+<div class="relative group cursor-pointer flex items-center gap-2">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant/20 bg-surface-container">
+<img alt="User profile avatar" class="w-full h-full object-cover" data-alt="Close up portrait of a professional man with a friendly expression in a brightly lit modern office setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2oe_8o1oPDjKMkdiDB95qimhc3X5pkFvC9DEg4ddnVBHsaJ7_Yvh_oKqV5jcARyEJhCU1cys4G16XYoraZRUqtiEx0ko6chDAPUldChHttj2euadzjlzJeQisTjoeLE0iV0ThITBDcIUGtQIKLWUIILrVP5cvBy361VYW--XlA3lwT_jrGMxcb4Kh0AyljU2J1W57z4BDMIKQJIuI-xjG2_mKkfp1QxCrNDnHCj8Jq5Q8foCA10SvJSFpJugrX6ikOj88CljTW28h"/>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-lg">expand_more</span>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="max-w-[780px] mx-auto px-6 py-12 space-y-12">
+<!-- Header Section -->
+<header class="space-y-1">
+<h1 class="text-[2rem] font-medium tracking-tight text-on-surface">Your analyses</h1>
+<p class="text-on-surface-variant opacity-70">Track your job application progress</p>
+</header>
+<!-- Stats Grid (Bento Style Tonal Layering) -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Total Analyses -->
+<div class="bg-surface-container-low p-6 rounded-xl flex flex-col justify-between h-32 hover:bg-surface-bright transition-colors">
+<span class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant opacity-60">Total analyses</span>
+<span class="text-3xl font-semibold text-primary">7</span>
+</div>
+<!-- Average Score -->
+<div class="bg-surface-container-low p-6 rounded-xl flex flex-col justify-between h-32 hover:bg-surface-bright transition-colors">
+<span class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant opacity-60">Average score</span>
+<span class="text-3xl font-semibold text-primary">68%</span>
+</div>
+<!-- Best Match -->
+<div class="primary-gradient p-6 rounded-xl flex flex-col justify-between h-32 shadow-lg shadow-primary-container/20">
+<span class="text-xs font-semibold uppercase tracking-wider text-on-primary-container/80">Best match</span>
+<span class="text-3xl font-semibold text-white">89%</span>
+</div>
+</section>
+<!-- Recent History Section -->
+<section class="space-y-6">
+<div class="flex items-center justify-between">
+<h2 class="text-[11px] font-bold tracking-[0.15em] text-[#9CA3AF] uppercase">Recent Analyses</h2>
+</div>
+<!-- List of History Cards (No-Line Tonal Shifts) -->
+<div class="space-y-3">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest p-6 rounded-xl flex items-center justify-between transition-all group cursor-pointer shadow-[0_4px_20px_rgba(0,0,0,0.02)] border-l-4 border-primary hover:bg-[#F0F9F7]">
+<div class="flex items-center gap-5">
+<div class="w-12 h-12 rounded-lg bg-surface-container-low flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">description</span>
+</div>
+<div class="space-y-0.5">
+<h3 class="font-bold text-on-surface">Senior Product Designer</h3>
+<div class="flex items-center gap-2 text-sm text-on-surface-variant opacity-60">
+<span>DesignCo Inc.</span>
+<span>•</span>
+<span>Oct 24, 2024</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="px-3 py-1.5 rounded-full bg-primary-fixed text-on-primary-fixed text-sm font-semibold">
+                            89% Match
+                        </div>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest p-6 rounded-xl flex items-center justify-between transition-all group cursor-pointer shadow-[0_4px_20px_rgba(0,0,0,0.02)] border-l-4 border-tertiary hover:bg-[#F0F9F7]">
+<div class="flex items-center gap-5">
+<div class="w-12 h-12 rounded-lg bg-surface-container-low flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">description</span>
+</div>
+<div class="space-y-0.5">
+<h3 class="font-bold text-on-surface">Creative Lead</h3>
+<div class="flex items-center gap-2 text-sm text-on-surface-variant opacity-60">
+<span>Agency Blue</span>
+<span>•</span>
+<span>Oct 22, 2024</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="px-3 py-1.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant text-sm font-semibold">
+                            72% Match
+                        </div>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest p-6 rounded-xl flex items-center justify-between transition-all group cursor-pointer shadow-[0_4px_20px_rgba(0,0,0,0.02)] border-l-4 border-error hover:bg-[#F0F9F7]">
+<div class="flex items-center gap-5">
+<div class="w-12 h-12 rounded-lg bg-surface-container-low flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">description</span>
+</div>
+<div class="space-y-0.5">
+<h3 class="font-bold text-on-surface">Fullstack Engineer</h3>
+<div class="flex items-center gap-2 text-sm text-on-surface-variant opacity-60">
+<span>TechFlow Labs</span>
+<span>•</span>
+<span>Oct 18, 2024</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="px-3 py-1.5 rounded-full bg-error-container text-on-error-container text-sm font-semibold">
+                            44% Match
+                        </div>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container-lowest p-6 rounded-xl flex items-center justify-between transition-all group cursor-pointer shadow-[0_4px_20px_rgba(0,0,0,0.02)] border-l-4 border-tertiary hover:bg-[#F0F9F7]">
+<div class="flex items-center gap-5">
+<div class="w-12 h-12 rounded-lg bg-surface-container-low flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">description</span>
+</div>
+<div class="space-y-0.5">
+<h3 class="font-bold text-on-surface">Marketing Strategist</h3>
+<div class="flex items-center gap-2 text-sm text-on-surface-variant opacity-60">
+<span>GrowthX</span>
+<span>•</span>
+<span>Oct 15, 2024</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="px-3 py-1.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant text-sm font-semibold">
+                            65% Match
+                        </div>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating Action Button (FAB) -->
+<button class="fixed bottom-8 right-8 flex items-center gap-3 primary-gradient text-white px-6 py-4 rounded-full shadow-2xl shadow-primary/40 hover:scale-[1.02] active:scale-[0.98] transition-all z-50">
+<span class="material-symbols-outlined">add</span>
+<span class="font-semibold tracking-tight">New analysis</span>
+</button>
+<!-- Footer (JSON Managed) -->
+<footer class="bg-[#F6F3F2] dark:bg-stone-900 full-width py-12 mt-20">
+<div class="max-w-[780px] mx-auto flex flex-col items-center gap-4 text-center">
+<div class="text-sm font-bold text-[#0F6E56]">ResumeMatch AI</div>
+<p class="font-['Inter'] text-[11px] font-medium uppercase tracking-wider text-[#1C1B1B] dark:text-stone-300">
+                © 2024 ResumeMatch AI. Precision Editorial Framework.
+            </p>
+<div class="flex gap-6 mt-2">
+<a class="font-['Inter'] text-[11px] font-medium uppercase tracking-wider text-[#9CA3AF] hover:text-[#1C1B1B] dark:hover:text-white transition-colors" href="#">Privacy Policy</a>
+<a class="font-['Inter'] text-[11px] font-medium uppercase tracking-wider text-[#9CA3AF] hover:text-[#1C1B1B] dark:hover:text-white transition-colors" href="#">Terms of Service</a>
+<a class="font-['Inter'] text-[11px] font-medium uppercase tracking-wider text-[#9CA3AF] hover:text-[#1C1B1B] dark:hover:text-white transition-colors" href="#">Support</a>
+</div>
+</div>
+</footer>
+</body></html>

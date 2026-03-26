@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Settings - ResumeMatch AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-tertiary": "#ffffff",
+                        "outline-variant": "#bec9c3",
+                        "tertiary-fixed-dim": "#ffb4a8",
+                        "inverse-primary": "#84d6b9",
+                        "tertiary-container": "#954c41",
+                        "on-secondary-fixed-variant": "#2f4c42",
+                        "surface-dim": "#dcd9d9",
+                        "primary-fixed": "#a0f3d4",
+                        "tertiary": "#78352b",
+                        "background": "#fcf9f8",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed-dim": "#adcebf",
+                        "surface-container-high": "#eae7e7",
+                        "on-error": "#ffffff",
+                        "surface-bright": "#fcf9f8",
+                        "secondary-container": "#c9eadb",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#022017",
+                        "on-surface-variant": "#3f4944",
+                        "primary-container": "#0f6e56",
+                        "outline": "#6f7a74",
+                        "surface-container": "#f0eded",
+                        "primary-fixed-dim": "#84d6b9",
+                        "tertiary-fixed": "#ffdad4",
+                        "surface-container-low": "#f6f3f2",
+                        "on-background": "#1c1b1b",
+                        "surface-variant": "#e5e2e1",
+                        "surface-tint": "#086b53",
+                        "on-tertiary-fixed": "#3b0804",
+                        "inverse-surface": "#313030",
+                        "surface-container-highest": "#e5e2e1",
+                        "inverse-on-surface": "#f3f0ef",
+                        "on-secondary-container": "#4d6b5f",
+                        "error": "#ba1a1a",
+                        "secondary": "#476459",
+                        "secondary-fixed": "#c9eadb",
+                        "on-tertiary-container": "#ffd3cc",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed": "#002117",
+                        "on-surface": "#1c1b1b",
+                        "on-primary-container": "#9aedcf",
+                        "on-primary-fixed-variant": "#00513e",
+                        "on-primary": "#ffffff",
+                        "primary": "#005440",
+                        "error-container": "#ffdad6",
+                        "surface": "#fcf9f8",
+                        "on-tertiary-fixed-variant": "#743329"
+                    },
+                    fontFamily: {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-overlay {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-background font-body text-on-surface antialiased">
+<!-- Top Navigation (Shared Component) -->
+<nav class="sticky top-0 w-full flex justify-between items-center px-8 h-16 max-w-[1280px] mx-auto bg-stone-50/80 dark:bg-neutral-900/80 backdrop-blur-md z-50">
+<div class="text-xl font-medium tracking-tight text-teal-900 dark:text-teal-50">ResumeMatch AI</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-neutral-600 dark:text-neutral-400 hover:text-teal-700 transition-colors" href="#">Dashboard</a>
+<a class="text-neutral-600 dark:text-neutral-400 hover:text-teal-700 transition-colors" href="#">Resumes</a>
+<a class="text-neutral-600 dark:text-neutral-400 hover:text-teal-700 transition-colors" href="#">Jobs</a>
+<a class="text-neutral-600 dark:text-neutral-400 hover:text-teal-700 transition-colors" href="#">Insights</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="bg-gradient-to-br from-primary to-primary-container text-white px-6 py-2 rounded-full font-medium text-sm hover:opacity-90 transition-all active:scale-[0.99]">Save Changes</button>
+<img alt="User Profile" class="w-8 h-8 rounded-full object-cover" data-alt="close-up portrait of a professional woman in a bright office environment, soft natural lighting, high-end editorial style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_EYv8WUAHBmtO8uYyHGH69y6m2ZbL-A6kFnqlCkyrx2O17aHnxlYTuRzXegFoGI42IeD4iHb4eXbMCaqFtR9C7b_sxAau15LBZCDu5EYBkyNUfzpMqoxIoYJTUT1HAkHyJEXJKLgp4tIefjjGHFWDjNNTq4oItGxAxdtRDD6QevRhshdNbIPVEUvGYQ7f1JrHrAodhNfUcTtOfYblZFrYaWAKfjpi1KtzDhJbk5P8-0jDOMKMRH2A7MFpkzwqILTCcQsHjz1PfQqh"/>
+</div>
+</nav>
+<main class="max-w-[780px] mx-auto px-6 py-12">
+<!-- Header Section -->
+<header class="mb-12">
+<a class="flex items-center gap-2 text-primary hover:text-primary-container transition-colors mb-4 group" href="#">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+<span class="text-sm font-medium">Back to Dashboard</span>
+</a>
+<h1 class="text-3xl font-medium text-on-surface tracking-tight">Settings</h1>
+</header>
+<div class="space-y-10">
+<!-- Profile Section -->
+<section>
+<div class="pb-2 mb-6">
+<h2 class="text-lg font-medium text-on-surface">Account Details</h2>
+<p class="text-sm text-on-surface-variant">Update your personal information and login credentials.</p>
+</div>
+<div class="space-y-6">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 py-4 border-b border-surface-container">
+<div class="max-w-xs">
+<label class="block text-sm font-medium text-on-surface">Full Name</label>
+<p class="text-xs text-on-surface-variant">Used for your resume profiles and correspondence.</p>
+</div>
+<input class="w-full md:w-64 bg-surface-container-low border-none focus:ring-1 focus:ring-primary rounded-lg px-4 py-2 text-sm transition-all outline-none" type="text" value="Alexander Sterling"/>
+</div>
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 py-4 border-b border-surface-container">
+<div class="max-w-xs">
+<label class="block text-sm font-medium text-on-surface">Email Address</label>
+<p class="text-xs text-on-surface-variant">Your primary login and notification email.</p>
+</div>
+<input class="w-full md:w-64 bg-surface-container-low border-none focus:ring-1 focus:ring-primary rounded-lg px-4 py-2 text-sm transition-all outline-none" type="email" value="alex.sterling@editorial.ai"/>
+</div>
+</div>
+</section>
+<!-- AI Intelligence Settings -->
+<section>
+<div class="pb-2 mb-6">
+<h2 class="text-lg font-medium text-on-surface">AI Intelligence</h2>
+<p class="text-sm text-on-surface-variant">Configure how the Clinical Editor interacts with your data.</p>
+</div>
+<div class="space-y-6">
+<div class="flex items-center justify-between py-4 border-b border-surface-container">
+<div class="max-w-sm">
+<label class="block text-sm font-medium text-on-surface">Deep Scan Analysis</label>
+<p class="text-xs text-on-surface-variant">Enable comprehensive semantic matching for highly technical roles.</p>
+</div>
+<button class="relative inline-flex h-6 w-11 items-center rounded-full bg-primary transition-colors">
+<span class="inline-block h-4 w-4 translate-x-6 transform rounded-full bg-white transition-transform"></span>
+</button>
+</div>
+<div class="flex items-center justify-between py-4 border-b border-surface-container">
+<div class="max-w-sm">
+<label class="block text-sm font-medium text-on-surface">Editorial Feedback</label>
+<p class="text-xs text-on-surface-variant">Show real-time tone of voice suggestions while editing resumes.</p>
+</div>
+<button class="relative inline-flex h-6 w-11 items-center rounded-full bg-surface-container-high transition-colors">
+<span class="inline-block h-4 w-4 translate-x-1 transform rounded-full bg-white transition-transform"></span>
+</button>
+</div>
+</div>
+</section>
+<!-- Privacy & Visibility -->
+<section>
+<div class="pb-2 mb-6">
+<h2 class="text-lg font-medium text-on-surface">Privacy &amp; Visibility</h2>
+<p class="text-sm text-on-surface-variant">Manage how your professional profile is discovered.</p>
+</div>
+<div class="space-y-6">
+<div class="flex items-center justify-between py-4 border-b border-surface-container">
+<div class="max-w-sm">
+<label class="block text-sm font-medium text-on-surface">Public Profile</label>
+<p class="text-xs text-on-surface-variant">Allow recruiters to find your optimized profile via search.</p>
+</div>
+<button class="relative inline-flex h-6 w-11 items-center rounded-full bg-surface-container-high transition-colors">
+<span class="inline-block h-4 w-4 translate-x-1 transform rounded-full bg-white transition-transform"></span>
+</button>
+</div>
+<div class="flex items-center justify-between py-4 border-b border-surface-container">
+<div class="max-w-sm">
+<label class="block text-sm font-medium text-on-surface">Anonymous Job Matching</label>
+<p class="text-xs text-on-surface-variant">Hide your name and photo during the initial matching phase.</p>
+</div>
+<button class="relative inline-flex h-6 w-11 items-center rounded-full bg-primary transition-colors">
+<span class="inline-block h-4 w-4 translate-x-6 transform rounded-full bg-white transition-transform"></span>
+</button>
+</div>
+</div>
+</section>
+<!-- Notifications -->
+<section>
+<div class="pb-2 mb-6">
+<h2 class="text-lg font-medium text-on-surface">Notifications</h2>
+<p class="text-sm text-on-surface-variant">Control when and how you receive match updates.</p>
+</div>
+<div class="space-y-6">
+<div class="flex items-center justify-between py-4 border-b border-surface-container">
+<div class="max-w-sm">
+<label class="block text-sm font-medium text-on-surface">Email Digests</label>
+<p class="text-xs text-on-surface-variant">Receive a weekly summary of new job matches and insights.</p>
+</div>
+<button class="relative inline-flex h-6 w-11 items-center rounded-full bg-primary transition-colors">
+<span class="inline-block h-4 w-4 translate-x-6 transform rounded-full bg-white transition-transform"></span>
+</button>
+</div>
+</div>
+</section>
+</div>
+<!-- Success Toast Mockup (Interaction State) -->
+<div class="mt-16 flex justify-end items-center gap-4">
+<div class="flex items-center gap-2 text-primary opacity-0 hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-[20px]" data-weight="fill">check_circle</span>
+<span class="text-sm font-semibold">Saved!</span>
+</div>
+<button class="bg-gradient-to-br from-primary to-primary-container text-white px-8 py-3 rounded-full font-medium hover:opacity-90 transition-all active:scale-[0.98] shadow-sm">
+                Save Changes
+            </button>
+</div>
+</main>
+<!-- Footer (Shared Component) -->
+<footer class="bg-stone-50 dark:bg-neutral-900 full-width py-12 border-t border-neutral-200/20 dark:border-neutral-800/20 mt-24">
+<div class="max-w-[780px] mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex flex-col gap-2">
+<span class="font-semibold text-teal-900 dark:text-white">ResumeMatch AI</span>
+<p class="text-sm font-normal text-neutral-500 dark:text-neutral-400">© 2024 ResumeMatch AI. The Editorial Intelligence Framework.</p>
+</div>
+<div class="flex gap-6">
+<a class="text-neutral-500 hover:text-teal-600 dark:hover:text-teal-400 text-sm underline decoration-teal-500/30 underline-offset-4 transition-opacity duration-200" href="#">Privacy Policy</a>
+<a class="text-neutral-500 hover:text-teal-600 dark:hover:text-teal-400 text-sm underline decoration-teal-500/30 underline-offset-4 transition-opacity duration-200" href="#">Terms of Service</a>
+<a class="text-neutral-500 hover:text-teal-600 dark:hover:text-teal-400 text-sm underline decoration-teal-500/30 underline-offset-4 transition-opacity duration-200" href="#">Support</a>
+</div>
+</div>
+</footer>
+</body></html>

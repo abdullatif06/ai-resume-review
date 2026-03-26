@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResumeMatch AI | Premium Resume Matching</title>
+    
+    <!-- Tech Stack -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0F6E56',
+                        'primary-dark': '#0A4D3B',
+                        'primary-light': '#E1F5EE',
+                        surface: '#FCF9F8',
+                        'on-surface': '#1C1B1B',
+                        'on-surface-variant': '#3F4944',
+                        success: '#1D9E75',
+                        danger: '#E53935'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Inter', 'sans-serif']
+                    },
+                    borderRadius: {
+                        'card': '12px',
+                        'pill': '24px'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background-color: #FCF9F8;
+            overflow-x: hidden;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .screen {
+            display: none;
+            opacity: 0;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            min-height: 100vh;
+        }
+        
+        .screen-active {
+            display: block;
+        }
+        
+        .btn-premium {
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .btn-premium:active {
+            transform: scale(0.96);
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        
+        /* Analysis Progress Bar */
+        #analysis-progress-bar {
+            width: 0%;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+
+    <!-- SCREEN 1: LANDING PAGE -->
+    <section id="screen-landing" class="screen screen-active z-10 overflow-y-auto">
+        <nav class="sticky top-0 h-16 glass border-b border-gray-100 flex justify-center w-full z-50">
+            <div class="w-full max-w-[1280px] px-8 h-full flex items-center justify-between">
+                <div class="flex items-center gap-2 group cursor-pointer">
+                    <i data-lucide="file-text" class="w-6 h-6 text-primary fill-primary/10"></i>
+                    <span class="font-bold text-gray-900 tracking-tight text-xl">ResumeMatch AI</span>
+                </div>
+                <div class="hidden md:flex items-center gap-10">
+                    <a href="#" class="text-sm font-medium text-gray-600">Features</a>
+                    <a href="#" class="text-sm font-medium text-gray-600">Pricing</a>
+                </div>
+                <div class="flex items-center gap-6">
+                    <button onclick="navigateTo('screen-auth')" class="text-sm font-medium text-primary">Sign in</button>
+                    <button onclick="navigateTo('screen-auth')" class="btn-premium px-6 h-10 bg-primary text-white text-sm font-medium rounded-pill shadow-sm">Get Started</button>
+                </div>
+            </div>
+        </nav>
+        <main class="w-full max-w-[1280px] mx-auto px-8 pt-24 pb-32">
+            <div class="flex flex-col items-center text-center">
+                <div id="hero-badge" class="inline-flex items-center gap-2 px-4 py-1.5 bg-primary-light text-primary rounded-pill text-[12px] font-bold uppercase mb-10">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    AI-Driven Precision matching
+                </div>
+                <h1 id="hero-title" class="text-6xl md:text-7xl font-bold text-gray-900 tracking-tight leading-[1.05] mb-8">Stop guessing.<br/><span class="text-primary italic">Verify</span> your match.</h1>
+                <p id="hero-desc" class="text-xl text-gray-500 max-w-2xl mb-12 font-light leading-relaxed">The world's most advanced AI resume engine. Get hired faster with clinical insights.</p>
+                <div id="hero-cta" class="flex gap-4">
+                    <button onclick="navigateTo('screen-auth')" class="btn-premium px-10 h-14 bg-primary text-white rounded-card font-medium text-lg shadow-xl shadow-primary/20 flex items-center gap-3">Launch Free Analysis <i data-lucide="arrow-right" class="w-5 h-5"></i></button>
+                </div>
+            </div>
+        </main>
+    </section>
+
+    <!-- SCREEN 2: AUTHENTICATION -->
+    <section id="screen-auth" class="screen z-20 overflow-y-auto">
+        <div class="min-h-screen w-full flex flex-col items-center justify-center p-6 bg-[#FCF9F8]">
+            <div id="auth-card" class="w-full max-w-[420px] bg-white p-10 rounded-card shadow-2xl border border-gray-100">
+                <div class="flex flex-col items-center text-center mb-10">
+                    <div class="w-16 h-16 bg-primary-light rounded-card flex items-center justify-center mb-6"><i data-lucide="shield-check" class="w-8 h-8 text-primary"></i></div>
+                    <h2 class="text-3xl font-bold text-gray-900 tracking-tight">Welcome Back</h2>
+                </div>
+                <div class="space-y-6">
+                    <button onclick="handleLoginFlow()" class="w-full h-12 border border-gray-200 rounded-pill flex items-center justify-center gap-3 font-medium text-sm"><img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" class="w-5 h-5" /> Continue with Google</button>
+                    <button onclick="handleLoginFlow()" id="btn-signin" class="w-full h-12 bg-primary text-white rounded-pill font-semibold shadow-lg shadow-primary/20">Sign In</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SCREEN 3: DASHBOARD -->
+    <section id="screen-dashboard" class="screen z-30 overflow-y-auto bg-[#F8FAFB]">
+        <nav class="h-16 bg-white border-b border-gray-100 flex justify-center w-full sticky top-0 z-50">
+            <div class="w-full max-w-[1024px] px-6 h-full flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="file-text" class="w-5 h-5 text-primary fill-primary/10"></i>
+                    <span class="font-bold text-gray-900 tracking-tight">ResumeMatch AI</span>
+                </div>
+                <div class="w-8 h-8 rounded-full bg-primary-light border border-gray-100 overflow-hidden"><img src="https://ui-avatars.com/api/?name=User" /></div>
+            </div>
+        </nav>
+        <main class="w-full max-w-[1024px] mx-auto px-6 py-12 pb-32">
+            <header class="mb-10 flex flex-col md:flex-row justify-between items-end gap-6">
+                <div><h1 class="text-3xl font-bold text-gray-900 tracking-tight mb-2">My Analyses</h1><p class="text-gray-500 font-medium">Matched <span class="text-primary font-bold">12</span> resumes this month.</p></div>
+            </header>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-card border border-gray-100 shadow-sm hover:shadow-xl transition-all cursor-pointer">
+                    <div class="w-12 h-12 bg-primary-light rounded-[10px] flex items-center justify-center mb-6"><i data-lucide="briefcase" class="w-6 h-6 text-primary"></i></div>
+                    <h3 class="text-lg font-bold text-gray-900 truncate mb-1">Senior Product Designer</h3>
+                    <p class="text-sm text-gray-400 font-medium mb-4">Stripe • Remote</p>
+                    <div class="pt-4 border-t border-gray-50 flex justify-between"><span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">2 hours ago</span><span class="text-success font-bold text-xs">94% MATCH</span></div>
+                </div>
+                <div class="bg-white p-6 rounded-card border border-gray-100 shadow-sm hover:shadow-xl transition-all cursor-pointer">
+                    <div class="w-12 h-12 bg-blue-50 rounded-[10px] flex items-center justify-center mb-6"><i data-lucide="layout" class="w-6 h-6 text-blue-600"></i></div>
+                    <h3 class="text-lg font-bold text-gray-900 truncate mb-1">UX Engineer</h3>
+                    <p class="text-sm text-gray-400 font-medium mb-4">Figma • SF</p>
+                    <div class="pt-4 border-t border-gray-50 flex justify-between"><span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Yesterday</span><span class="text-blue-600 font-bold text-xs">82% MATCH</span></div>
+                </div>
+            </div>
+            <div class="fixed bottom-12 right-12 z-50">
+                <button onclick="navigateTo('screen-analysis', 'sheet')" class="btn-premium h-16 px-8 bg-primary text-white rounded-pill shadow-2xl flex items-center gap-3">
+                    <i data-lucide="plus" class="w-6 h-6"></i>
+                    <span class="text-base font-bold tracking-tight">New Analysis</span>
+                </button>
+            </div>
+        </main>
+    </section>
+
+    <!-- SCREEN 4: ANALYSIS ENGINE -->
+    <section id="screen-analysis" class="screen z-40 overflow-y-auto bg-white">
+        <nav class="h-16 flex justify-center w-full sticky top-0 bg-white z-50 px-6">
+            <div class="w-full max-w-[780px] flex items-center justify-between">
+                <button onclick="navigateTo('screen-dashboard')" class="p-2 -ml-2 text-gray-400 hover:text-gray-900 transition-colors"><i data-lucide="chevron-left" class="w-6 h-6"></i></button>
+                <span class="font-bold text-gray-900">New Analysis</span>
+                <div class="w-10"></div>
+            </div>
+        </nav>
+        <main class="w-full max-w-[780px] mx-auto px-6 py-12">
+            <div class="space-y-10">
+                <div class="space-y-4">
+                    <h2 class="text-2xl font-bold tracking-tight">1. Upload Resume</h2>
+                    <div class="w-full h-48 border-2 border-dashed border-gray-200 rounded-card flex flex-col items-center justify-center gap-3 hover:border-primary/40 transition-all cursor-pointer bg-gray-50">
+                        <i data-lucide="upload-cloud" class="w-10 h-10 text-primary opacity-50"></i>
+                        <p class="text-sm text-gray-400 font-medium">Click to upload or drag and drop PDF</p>
+                    </div>
+                </div>
+                <div class="space-y-4">
+                    <h2 class="text-2xl font-bold tracking-tight">2. Job Description</h2>
+                    <textarea placeholder="Paste the full job description here..." class="w-full h-64 bg-gray-50 border-none rounded-card p-6 text-sm focus:ring-2 focus:ring-primary outline-none transition-all resize-none"></textarea>
+                </div>
+                <button id="btn-analyze" onclick="startAnalysis()" class="w-full h-16 bg-primary text-white rounded-pill font-bold text-lg shadow-xl shadow-primary/20 hover:scale-[1.01] transition-all">
+                    Analyze My Resume
+                </button>
+            </div>
+        </main>
+
+        <!-- Loading Overlay -->
+        <div id="loading-overlay" class="fixed inset-0 bg-white/95 z-[60] flex flex-col items-center justify-center p-10 hidden opacity-0">
+            <div class="w-full max-w-[400px] text-center">
+                <div id="loading-icon" class="w-20 h-20 bg-primary-light rounded-card flex items-center justify-center mx-auto mb-8">
+                    <i data-lucide="cpu" class="w-10 h-10 text-primary animate-pulse"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-900 mb-2">Analyzing Intent...</h2>
+                <p class="text-gray-400 font-medium mb-10">Semantic matching in progress</p>
+                <div class="w-full h-1 bg-gray-100 rounded-full overflow-hidden">
+                    <div id="analysis-progress-bar" class="h-full bg-primary transition-all duration-300"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SCREEN 5: RESULTS -->
+    <section id="screen-results" class="screen z-50 overflow-y-auto bg-slate-50">
+        <nav class="h-16 flex justify-center w-full sticky top-0 bg-white/80 glass z-50 px-6">
+            <div class="w-full max-w-[780px] flex items-center justify-between">
+                <button onclick="navigateTo('screen-dashboard')" class="text-sm font-bold text-primary flex items-center gap-1"><i data-lucide="chevron-left" class="w-4 h-4"></i> Dashboard</button>
+                <div class="flex gap-2">
+                    <button class="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center bg-white"><i data-lucide="download" class="w-4 h-4 text-gray-600"></i></button>
+                    <button class="w-10 h-10 rounded-full bg-primary flex items-center justify-center"><i data-lucide="share-2" class="w-4 h-4 text-white"></i></button>
+                </div>
+            </div>
+        </nav>
+        <main class="w-full max-w-[780px] mx-auto px-6 py-12 pb-32">
+            <div id="results-content" class="space-y-12">
+                <div class="flex flex-col items-center text-center">
+                    <div id="score-circle" class="w-40 h-40 rounded-full border-[10px] border-primary flex flex-col items-center justify-center bg-white shadow-xl mb-6">
+                        <span class="text-4xl font-bold text-gray-900">94%</span>
+                        <span class="text-[10px] font-bold text-gray-400 uppercase tracking-[0.15em] mt-1">Match Score</span>
+                    </div>
+                    <h1 class="text-3xl font-bold text-gray-900">Senior Product Designer</h1>
+                    <p class="text-gray-400 font-medium mt-1">Stripe • San Francisco</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white p-8 rounded-card border border-gray-100 shadow-sm reveal-item">
+                        <h3 class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-6">Missing Keywords</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 bg-red-50 text-danger text-xs font-bold rounded-pill border border-danger/10 shadow-sm">B2B Fintech</span>
+                            <span class="px-3 py-1.5 bg-red-50 text-danger text-xs font-bold rounded-pill border border-danger/10 shadow-sm">Systemic Design</span>
+                            <span class="px-3 py-1.5 bg-red-50 text-danger text-xs font-bold rounded-pill border border-danger/10 shadow-sm">Metric-driven UI</span>
+                        </div>
+                    </div>
+                    <div class="bg-white p-8 rounded-card border border-gray-100 shadow-sm reveal-item">
+                        <h3 class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-6">Actionable Gap</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed font-light italic">"Your profile shows strong design skills but lacks explicit mention of transaction-heavy platform experience."</p>
+                    </div>
+                </div>
+
+                <div class="space-y-6 reveal-item">
+                    <h2 class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Optimized Bullet Points</h2>
+                    <div class="space-y-4">
+                        <div class="bg-white p-6 rounded-card border border-gray-100 shadow-sm">
+                            <div class="flex gap-4 items-start pb-4 border-b border-gray-50 mb-4 opacity-40">
+                                <span class="px-2 py-0.5 bg-gray-100 text-gray-400 text-[10px] font-bold rounded uppercase shrink-0 mt-1">Old</span>
+                                <p class="text-sm text-gray-500">Designed new dashboard for users and improved navigation flow.</p>
+                            </div>
+                            <div class="flex gap-4 items-start">
+                                <span class="px-2 py-0.5 bg-green-50 text-success text-[10px] font-bold rounded uppercase shrink-0 mt-1">AI Edit</span>
+                                <p class="text-sm text-gray-900 leading-relaxed"><span class="bg-primary-light font-bold">Engineered end-to-end B2B transaction flows</span> that reduced user friction by 40% and resulted in a <span class="bg-primary-light font-bold">12% increase in monthly revenue active users.</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="fixed bottom-12 left-0 right-0 flex justify-center px-8 z-50">
+                <button onclick="navigateTo('screen-dashboard', 'fade')" class="btn-premium w-full max-w-[780px] h-16 bg-primary text-white rounded-pill font-bold shadow-2xl hover:scale-[1.01]">Save & Exit to Dashboard</button>
+            </div>
+        </main>
+    </section>
+
+    <!-- Global Logic -->
+    <script>
+        lucide.createIcons();
+
+        function handleLoginFlow() {
+            const btn = document.getElementById('btn-signin');
+            btn.innerHTML = `<i data-lucide="loader-2" class="w-5 h-5 animate-spin"></i> Authenticating...`;
+            lucide.createIcons();
+            setTimeout(() => navigateTo('screen-dashboard', 'zoom'), 1200);
+        }
+
+        function startAnalysis() {
+            const overlay = document.getElementById('loading-overlay');
+            const bar = document.getElementById('analysis-progress-bar');
+            
+            overlay.classList.remove('hidden');
+            gsap.to(overlay, { opacity: 1, duration: 0.4 });
+            
+            gsap.to(bar, { 
+                width: '100%', 
+                duration: 2.5, 
+                ease: "power1.inOut",
+                onComplete: () => {
+                    setTimeout(() => {
+                        navigateTo('screen-results', 'fade');
+                        gsap.to(overlay, { opacity: 0, duration: 0.4, onComplete: () => {
+                            overlay.classList.add('hidden');
+                            bar.style.width = '0%';
+                            revealResults();
+                        }});
+                    }, 300);
+                }
+            });
+        }
+
+        function revealResults() {
+            gsap.from("#score-circle", { scale: 0.8, opacity: 0, duration: 1, ease: "back.out(1.7)" });
+            gsap.from(".reveal-item", { y: 30, opacity: 0, duration: 0.8, stagger: 0.2, delay: 0.3, ease: "power2.out" });
+        }
+
+        function navigateTo(screenId, style = 'slide') {
+            const currentScreen = document.querySelector('.screen-active');
+            const targetScreen = document.getElementById(screenId);
+            if (!targetScreen || currentScreen === targetScreen) return;
+
+            const tl = gsap.timeline({ onStart: () => { targetScreen.classList.add('screen-active'); lucide.createIcons(); } });
+
+            if (style === 'zoom') {
+                tl.to(currentScreen, { scale: 0.9, opacity: 0, duration: 0.6, ease: "power2.inOut", onComplete: () => currentScreen.classList.remove('screen-active') });
+                tl.fromTo(targetScreen, { scale: 1.1, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: "power2.out" });
+            } else if (style === 'sheet') {
+                tl.fromTo(targetScreen, { y: "100%", opacity: 1 }, { y: "0%", duration: 0.7, ease: "power4.out" });
+            } else if (style === 'fade') {
+                tl.to(currentScreen, { opacity: 0, duration: 0.5, onComplete: () => currentScreen.classList.remove('screen-active') });
+                tl.fromTo(targetScreen, { opacity: 0 }, { opacity: 1, duration: 0.5 });
+            } else {
+                tl.to(currentScreen, { x: -50, opacity: 0, duration: 0.5, ease: "power2.inOut", onComplete: () => currentScreen.classList.remove('screen-active') });
+                tl.fromTo(targetScreen, { x: 50, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6, ease: "power3.out" });
+            }
+        }
+
+        window.addEventListener('load', () => {
+            gsap.from("#hero-badge", { y: 20, opacity: 0, duration: 0.8, delay: 0.2, ease: "power3.out" });
+            gsap.from("#hero-title", { y: 30, opacity: 0, duration: 1, delay: 0.4, ease: "power3.out" });
+            gsap.from("#hero-desc", { y: 20, opacity: 0, duration: 0.8, delay: 0.6, ease: "power3.out" });
+            gsap.from("#hero-cta", { y: 20, opacity: 0, duration: 0.8, delay: 0.8, ease: "power3.out" });
+        });
+    </script>
+</body>
+</html>
