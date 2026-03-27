@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, Link, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
+import ProcessScroll from '../components/ProcessScroll';
+import PricingSection from '../components/PricingSection';
 import { 
   Sparkles, 
   CheckCircle2, 
@@ -12,13 +14,21 @@ import {
   Award,
   Star,
   Play,
-  X
+  X,
+  ChevronRight,
+  ShieldCheck,
+  MousePointer2,
+  Rocket,
+  Search,
+  Mail,
+  Linkedin,
+  Globe
 } from 'lucide-react';
 
 export default function Landing() {
   const navigate = useNavigate();
   const { user, loading } = useAuth();
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams] = useSearchParams();
   const [showToast, setShowToast] = useState(false);
   const [showMobileMenu, setShowMobileMenu] = useState(false);
 
@@ -29,20 +39,15 @@ export default function Landing() {
     
     if (searchParams.get('logout') === 'success') {
       setShowToast(true);
-      // Clean up the URL
-      const newParams = new URLSearchParams(searchParams);
-      newParams.delete('logout');
-      setSearchParams(newParams, { replace: true });
-      
       const timer = setTimeout(() => setShowToast(false), 5000);
       return () => clearTimeout(timer);
     }
-  }, [user, loading, navigate, searchParams, setSearchParams]);
+  }, [user, loading, navigate, searchParams]);
 
   if (loading) return null;
 
   return (
-    <div className="min-h-screen bg-canvas flex flex-col font-sans overflow-x-hidden relative">
+    <div className="min-h-screen bg-[#FDFDFF] flex flex-col font-sans overflow-x-hidden relative">
       {/* Sign out Toast */}
       {showToast && (
         <div className="fixed top-24 right-4 md:right-8 z-[100] animate-scale-in">
@@ -62,315 +67,287 @@ export default function Landing() {
           </div>
         </div>
       )}
-      {/* Blurred decorative blobs */}
-      <div className="absolute top-[-100px] right-[-100px] w-[500px] h-[500px] bg-purple-600/10 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute top-[400px] left-[-150px] w-[600px] h-[600px] bg-sky-500/10 rounded-full blur-[150px] pointer-events-none" />
+
+      {/* Modern Background Decor */}
+      <div className="absolute top-0 inset-x-0 h-[800px] pointer-events-none overflow-hidden">
+        <div className="absolute top-[-200px] left-[-100px] w-[600px] h-[600px] bg-purple-600/10 rounded-full blur-[120px]" />
+        <div className="absolute top-[100px] right-[-150px] w-[800px] h-[800px] bg-indigo-500/10 rounded-full blur-[150px]" />
+        <div className="absolute top-0 inset-x-0 bottom-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20" />
+      </div>
 
       {/* Navbar */}
-      <nav className="h-20 px-6 md:px-8 flex items-center justify-between sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200">
-        <div className="flex items-center gap-2">
-          <div className="w-9 h-9 rounded-lg bg-gradient-primary flex items-center justify-center">
-            <Sparkles className="w-5 h-5 text-white" />
+      <nav className="h-20 px-6 md:px-12 flex items-center justify-between sticky top-0 z-[60] bg-white/70 backdrop-blur-xl border-b border-slate-200/60 transition-all">
+        <div className="flex items-center gap-2.5 group cursor-pointer">
+          <div className="w-10 h-10 rounded-[12px] bg-gradient-primary flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+            <Sparkles className="w-5.5 h-5.5 text-white" />
           </div>
-          <span className="text-xl font-bold text-slate-900 tracking-tight">ResumeMatch</span>
+          <span className="text-xl md:text-2xl font-black text-slate-900 tracking-tight">ResumeMatch</span>
         </div>
         
-        <div className="hidden md:flex items-center gap-10">
-          <a href="#features" className="text-[15px] font-medium text-slate-600 hover:text-purple-600 transition-colors">Features</a>
-          <a href="#testimonials" className="text-[15px] font-medium text-slate-600 hover:text-purple-600 transition-colors">Testimonials</a>
-          <a href="#pricing" className="text-[15px] font-medium text-slate-600 hover:text-purple-600 transition-colors">Pricing</a>
+        <div className="hidden lg:flex items-center gap-10">
+          <a href="#features" className="text-[14px] font-bold text-slate-500 hover:text-indigo-600 transition-colors uppercase tracking-widest">Features</a>
+          <a href="#testimonials" className="text-[14px] font-bold text-slate-500 hover:text-indigo-600 transition-colors uppercase tracking-widest">Success Stories</a>
+          <a href="#pricing" className="text-[14px] font-bold text-slate-500 hover:text-indigo-600 transition-colors uppercase tracking-widest">Pricing</a>
         </div>
 
         <div className="flex items-center gap-4">
-          <Link to="/auth" className="hidden sm:block text-[15px] font-semibold text-slate-600 hover:text-slate-900 transition-colors">Sign in</Link>
+          <Link to="/auth" className="hidden sm:block text-[14px] font-bold text-slate-400 hover:text-slate-900 transition-colors uppercase tracking-widest">Login</Link>
           <Link 
             to="/auth" 
-            className="px-4 md:px-6 h-11 bg-gradient-primary text-white text-[14px] font-bold rounded-btn hover:brightness-110 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center shadow-button"
+            className="px-6 h-11 bg-slate-900 text-white text-[13px] font-black rounded-full hover:bg-slate-800 hover:shadow-xl active:scale-[0.98] transition-all flex items-center uppercase tracking-widest"
           >
-            Get started free
+            Get started
           </Link>
           <button 
             onClick={() => setShowMobileMenu(!showMobileMenu)}
-            className="p-2 text-slate-600 hover:bg-slate-50 rounded-lg md:hidden"
+            className="p-2 text-slate-600 hover:bg-slate-100 rounded-lg lg:hidden transition-colors"
           >
-            {showMobileMenu ? <X className="w-6 h-6" /> : <Play className="w-6 h-6 rotate-90" />} {/* Using Play as a placeholder for Menu if Menu not available, but let's assume lucide icons are there */}
+            {showMobileMenu ? <X className="w-6 h-6" /> : <Play className="w-6 h-6 rotate-90" />}
           </button>
         </div>
 
         {/* Mobile Menu */}
         {showMobileMenu && (
-          <div className="absolute top-20 left-0 right-0 bg-white border-b border-slate-200 p-6 flex flex-col gap-6 md:hidden animate-slide-down">
-            <a href="#features" onClick={() => setShowMobileMenu(false)} className="text-[16px] font-bold text-slate-900">Features</a>
-            <a href="#testimonials" onClick={() => setShowMobileMenu(false)} className="text-[16px] font-bold text-slate-900">Testimonials</a>
-            <a href="#pricing" onClick={() => setShowMobileMenu(false)} className="text-[16px] font-bold text-slate-900">Pricing</a>
+          <div className="absolute top-[88px] left-4 right-4 bg-white/90 backdrop-blur-2xl rounded-[24px] border border-slate-200/50 p-8 flex flex-col gap-6 lg:hidden animate-slide-down shadow-2xl">
+            <a href="#features" onClick={() => setShowMobileMenu(false)} className="text-xl font-black text-slate-900 flex items-center justify-between">Features <ChevronRight className="w-5 h-5" /></a>
+            <a href="#testimonials" onClick={() => setShowMobileMenu(false)} className="text-xl font-black text-slate-900 flex items-center justify-between">Success Stories <ChevronRight className="w-5 h-5" /></a>
+            <a href="#pricing" onClick={() => setShowMobileMenu(false)} className="text-xl font-black text-slate-900 flex items-center justify-between">Pricing <ChevronRight className="w-5 h-5" /></a>
             <hr className="border-slate-100" />
-            <Link to="/auth" className="text-[16px] font-bold text-purple-600">Sign in</Link>
+            <Link to="/auth" className="text-xl font-black text-indigo-600">Get Started Free</Link>
           </div>
         )}
       </nav>
 
-      <main className="flex-1">
-        {/* Hero Section */}
-        <section className="pt-16 md:pt-24 pb-24 md:pb-32 px-6">
-          <div className="max-w-[1200px] mx-auto flex flex-col items-center text-center">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-purple-100 text-purple-600 rounded-pill border border-purple-200 mb-8 animate-fade-in">
-              <Sparkles className="w-4 h-4" />
-              <span className="text-[10px] md:text-[12px] font-bold tracking-wide uppercase">Powered by Gemini AI</span>
+      <main className="flex-1 relative z-10 overflow-x-hidden">
+        {/* Full-Screen Hero Section */}
+        <section className="min-h-screen flex flex-col items-center justify-center pt-20 pb-32 px-6 relative overflow-hidden">
+          <div className="max-w-[1240px] mx-auto flex flex-col items-center text-center">
+            {/* Badge */}
+            <div className="inline-flex items-center gap-2 px-5 py-2 bg-indigo-50 text-indigo-600 rounded-full border border-indigo-100 mb-10 animate-fade-in shadow-sm">
+              <Zap className="w-4 h-4 fill-indigo-600" />
+              <span className="text-[11px] font-black tracking-[0.1em] uppercase">Supercharged by Gemini 1.5 Pro</span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl md:text-7xl font-extrabold text-slate-900 tracking-tight leading-[1.1] md:leading-[1.05] mb-6 md:mb-8 max-w-[900px]">
-              Land your dream job <span className="text-gradient">faster.</span>
+            <h1 className="text-4xl sm:text-6xl md:text-8xl font-black text-slate-900 tracking-tight leading-[1] mb-8 md:mb-10 max-w-[1000px]">
+              Land the role. <br />
+              <span className="text-gradient">Beat the algorithm.</span>
             </h1>
 
-            <p className="text-xl text-slate-600 mb-12 max-w-2xl leading-relaxed">
-              Analyze your resume with AI precision. Get instant ATS scores, identify missing keywords, and rewrite your story for maximum impact.
+            <p className="text-lg md:text-xl text-slate-500 mb-12 max-w-2xl leading-relaxed font-medium">
+              Analyze your resume with precision. Identify keyword gaps, optimize for ATS, and transform your bullets into metric-driven achievements.
             </p>
 
-            <div className="flex flex-col sm:flex-row items-center gap-4 mb-16">
+            <div className="flex flex-col sm:flex-row items-center gap-5 mb-24">
               <Link 
                 to="/auth" 
-                className="px-8 h-12 bg-gradient-primary text-white text-base font-bold rounded-btn flex items-center gap-2 shadow-button hover:scale-[1.02] active:scale-[0.98] transition-all"
+                className="px-10 h-14 bg-gradient-primary text-white text-base font-black rounded-full flex items-center gap-3 shadow-2xl shadow-indigo-500/20 hover:scale-[1.02] active:scale-[0.98] transition-all uppercase tracking-widest text-[13px]"
               >
-                Get started free <ArrowRight className="w-5 h-5" />
+                Launch your analysis <Rocket className="w-5 h-5" />
               </Link>
-              <button className="px-8 h-12 border-2 border-slate-200 bg-white text-slate-900 text-base font-bold rounded-btn flex items-center gap-2 hover:bg-slate-50 transition-all">
-                <Play className="w-4 h-4 fill-slate-900" /> Watch demo
-              </button>
             </div>
 
-            {/* Social Proof */}
-            <div className="flex flex-col items-center gap-4 mb-16">
-              <div className="flex -space-x-3">
-                {[1,2,3,4].map(i => (
-                  <div key={i} className="w-10 h-10 rounded-full border-2 border-white bg-gradient-primary overflow-hidden shadow-sm flex items-center justify-center text-white text-[10px] font-bold">
-                     UI
-                  </div>
-                ))}
-                <div className="w-10 h-10 rounded-full border-2 border-white bg-slate-900 flex items-center justify-center text-white text-[10px] font-bold shadow-sm">
-                  48k+
-                </div>
+            {/* Static Workflow Infographic */}
+            <div className="w-full relative group perspective-1000 max-w-[1000px] mx-auto">
+              <div className="absolute inset-0 bg-indigo-600/5 rounded-[40px] blur-3xl -z-10 group-hover:bg-indigo-600/10 transition-colors" />
+              
+              <div className="w-full transition-all duration-700 ease-out transform group-hover:translate-y-[-10px]">
+                 <img 
+                   src="/images/the-workflow-hero.jpeg" 
+                   alt="ResumeMatch Workflow: Upload -> AI Analysis -> Match Score"
+                   className="w-full h-auto rounded-[32px] shadow-2xl border border-slate-100/50 grayscale-[20%] group-hover:grayscale-0 transition-all duration-700"
+                 />
               </div>
-              <p className="text-[13px] font-semibold text-slate-500">
-                Trusted by 48,000+ job seekers globally <span className="text-amber-500 ml-1">★★★★★</span>
-              </p>
-            </div>
 
-            {/* Hero Visual */}
-            <div className="w-full max-w-[1000px] bg-white rounded-[24px] border border-slate-200 shadow-2xl p-4 md:p-6 transition-transform hover:scale-[1.01] duration-500">
-              <div className="rounded-[16px] overflow-hidden bg-canvas aspect-[16/9] relative group">
-                <img 
-                  src="/dashboard_preview.png" 
-                  alt="Dashboard Preview" 
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/40 to-transparent" />
+              {/* Action Hint */}
+              <div className="mt-12 flex items-center justify-center gap-3 text-slate-400 font-bold uppercase tracking-widest text-[10px]">
+                 <MousePointer2 className="w-4 h-4 animate-bounce" /> Your journey to a perfect resume starts here
               </div>
             </div>
           </div>
-        </section>
-
-        {/* Features Section */}
-        <section id="features" className="py-32 bg-white">
-          <div className="max-w-[1200px] mx-auto px-6">
-            <div className="text-center mb-20">
-              <span className="text-[12px] font-bold text-purple-600 uppercase tracking-[0.2em] mb-4 block">Capabilities</span>
-              <h2 className="text-4xl font-bold text-slate-900 mb-4">Everything you need to beat the ATS</h2>
-              <p className="text-slate-600 max-w-xl mx-auto">Our toolkit is designed by career experts and AI engineers to give you a competitive edge.</p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {/* Feature 1 */}
-              <div className="bg-white p-8 rounded-card border border-slate-200 hover:border-purple-300 hover:shadow-premium transition-all group hover:-translate-y-1 duration-300">
-                <div className="w-14 h-14 rounded-xl bg-purple-100 flex items-center justify-center mb-8 transition-transform group-hover:scale-110 group-hover:bg-purple-600">
-                  <Target className="w-7 h-7 text-purple-600 group-hover:text-white transition-colors" />
-                </div>
-                <h3 className="text-xl font-bold text-slate-900 mb-4 tracking-tight">Smart Match Score</h3>
-                <p className="text-slate-600 text-[15px] leading-relaxed">Instant semantic analysis of how your profile fits the role, identifying gaps in seconds.</p>
-              </div>
-
-              {/* Feature 2 */}
-              <div className="bg-white p-8 rounded-card border border-slate-200 hover:border-sky-300 hover:shadow-premium transition-all group hover:-translate-y-1 duration-300">
-                <div className="w-14 h-14 rounded-xl bg-sky-100 flex items-center justify-center mb-8 transition-transform group-hover:scale-110 group-hover:bg-sky-500">
-                  <TrendingUp className="w-7 h-7 text-sky-500 group-hover:text-white transition-colors" />
-                </div>
-                <h3 className="text-xl font-bold text-slate-900 mb-4 tracking-tight">Keyword Extraction</h3>
-                <p className="text-slate-600 text-[15px] leading-relaxed">Never miss a critical skill again. We highlight exactly what industry terms recruiters are searching for.</p>
-              </div>
-
-              {/* Feature 3 */}
-              <div className="bg-white p-8 rounded-card border border-slate-200 hover:border-emerald-300 hover:shadow-premium transition-all group hover:-translate-y-1 duration-300">
-                <div className="w-14 h-14 rounded-xl bg-emerald-100 flex items-center justify-center mb-8 transition-transform group-hover:scale-110 group-hover:bg-emerald-500">
-                  <BrainCircuit className="w-7 h-7 text-emerald-500 group-hover:text-white transition-colors" />
-                </div>
-                <h3 className="text-xl font-bold text-slate-900 mb-4 tracking-tight">AI Bullet Rewriting</h3>
-                <p className="text-slate-600 text-[15px] leading-relaxed">Transform passive duties into impactful achievements with our context-aware AI editor.</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Social Proof Section (Dark) */}
-        <section id="testimonials" className="py-32 bg-slate-900 overflow-hidden relative">
-          <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_30%_50%,#7C3AED_0%,transparent_40%)] opacity-[0.05]" />
           
-          <div className="max-w-[1200px] mx-auto px-6 relative z-10">
-            <div className="flex flex-col md:flex-row items-end justify-between gap-8 mb-20">
-              <div className="max-w-xl">
-                <h2 className="text-4xl font-bold text-white mb-4">Loved by job seekers at top tech companies</h2>
-                <p className="text-slate-400">Join thousands of software engineers, designers, and managers who landed roles at Google, Stripe, and Meta.</p>
-              </div>
-              <div className="flex gap-2">
-                 <Award className="w-10 h-10 text-white/20" />
-                 <Star className="w-10 h-10 text-white/20" />
-              </div>
+          {/* Scroll Indicator */}
+          <div className="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 text-slate-400 animate-fade-in opacity-50">
+             <span className="text-[10px] font-black uppercase tracking-widest">Scroll to explore</span>
+             <div className="w-[1px] h-12 bg-gradient-to-b from-slate-400 to-transparent" />
+          </div>
+        </section>
+
+        {/* Features Section - Redesigned */}
+        <section id="features" className="py-32 md:py-48 bg-white overflow-hidden relative">
+          <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-slate-50/50 rounded-full blur-3xl -z-10" />
+          
+          <div className="max-w-[1240px] mx-auto px-6">
+            <div className="text-center mb-24 space-y-4">
+              <div className="inline-block px-4 py-1.5 bg-slate-100 text-slate-500 rounded-full text-[10px] font-black uppercase tracking-widest border border-slate-200/60">Toolkit Overview</div>
+              <h2 className="text-4xl md:text-5xl font-black text-slate-900 tracking-tight">Built for the high-performance engineer</h2>
+              <p className="text-slate-500 max-w-xl mx-auto font-medium">Stop guessing what recruiters want. Our AI simulates the hiring manager's perspective.</p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {/* Testimonial 1 */}
-              <div className="bg-slate-800 p-8 rounded-card border border-slate-700 border-l-4 border-l-purple-600">
-                <div className="flex text-amber-500 mb-6 font-bold text-lg">★★★★★</div>
-                <p className="text-slate-300 mb-8 italic leading-relaxed font-medium">"ResumeMatch helped me identify that I was missing 'Distributed Systems' as a keyword. Added it, and got an interview at AWS the next day."</p>
-                <div className="flex items-center gap-4">
-                   <div className="w-10 h-10 rounded-full bg-gradient-primary flex items-center justify-center text-white text-[10px] font-bold">SJ</div>
-                   <div>
-                      <div className="text-white font-bold">Sarah Jenkins</div>
-                      <div className="text-slate-500 text-xs mt-0.5">Software Engineer @ AWS</div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+              {[
+                { 
+                  title: 'Advanced Match Score', 
+                  desc: 'A multi-dimensional analysis of your profile context, experience weight, and role alignment.',
+                  icon: Target,
+                  accent: 'bg-indigo-600 shadow-indigo-500/40',
+                  light: 'bg-indigo-50'
+                },
+                { 
+                  title: 'Deep Keyword Audit', 
+                  desc: 'We extract semantic requirements from job descriptions and tell you exactly what you\'re missing.',
+                  icon: Search,
+                  accent: 'bg-sky-500 shadow-sky-500/40',
+                  light: 'bg-sky-50'
+                },
+                { 
+                  title: 'Metric Rewriter', 
+                  desc: 'Transform passive duties into data-backed outcomes that catch the eye of top-tier companies.',
+                  icon: BrainCircuit,
+                  accent: 'bg-emerald-500 shadow-emerald-500/40',
+                  light: 'bg-emerald-50'
+                }
+              ].map((feature, idx) => (
+                <div key={idx} className="bg-white p-10 rounded-[32px] border border-slate-200/60 hover:border-indigo-200 transition-all group relative hover:-translate-y-2 duration-500 shadow-sm hover:shadow-2xl">
+                   <div className={`w-14 h-14 rounded-2xl ${feature.light} flex items-center justify-center mb-10 group-hover:scale-110 transition-transform duration-500`}>
+                      <feature.icon className={`w-7 h-7 text-slate-900`} />
                    </div>
+                   <h3 className="text-xl font-bold text-slate-900 mb-4 tracking-tight">{feature.title}</h3>
+                   <p className="text-slate-500 text-[15px] leading-relaxed font-medium mb-8">{feature.desc}</p>
+                   <div className={`h-1.5 w-12 rounded-full ${feature.accent}`} />
                 </div>
-              </div>
-
-              {/* Testimonial 2 */}
-              <div className="bg-slate-800 p-8 rounded-card border border-slate-700 border-l-4 border-l-sky-500">
-                <div className="flex text-amber-500 mb-6 font-bold text-lg">★★★★★</div>
-                <p className="text-slate-300 mb-8 italic leading-relaxed font-medium">"The AI bullet rewriter is magic. It made my mundane project descriptions sound like executive achievements. Absolutely worth it."</p>
-                <div className="flex items-center gap-4">
-                   <div className="w-10 h-10 rounded-full bg-gradient-info flex items-center justify-center text-white text-[10px] font-bold">MK</div>
-                   <div>
-                      <div className="text-white font-bold">Michael Klein</div>
-                      <div className="text-slate-500 text-xs mt-0.5">Product Manager @ Stripe</div>
-                   </div>
-                </div>
-              </div>
-
-              {/* Testimonial 3 */}
-              <div className="bg-slate-800 p-8 rounded-card border border-slate-700 border-l-4 border-l-emerald-500">
-                <div className="flex text-amber-500 mb-6 font-bold text-lg">★★★★★</div>
-                <p className="text-slate-300 mb-8 italic leading-relaxed font-medium">"Everything was so professional. The analytics matched exactly what recruiters were telling me in feedback loops."</p>
-                <div className="flex items-center gap-4">
-                   <div className="w-10 h-10 rounded-full bg-gradient-success flex items-center justify-center text-white text-[10px] font-bold">AT</div>
-                   <div>
-                      <div className="text-white font-bold">Alex Thompson</div>
-                      <div className="text-slate-500 text-xs mt-0.5">UI/UX Designer @ Meta</div>
-                   </div>
-                </div>
-              </div>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* Pricing Section */}
-        <section id="pricing" className="py-32 bg-canvas">
-          <div className="max-w-[1200px] mx-auto px-6">
-            <div className="text-center mb-20">
-              <h2 className="text-4xl font-bold text-slate-900 mb-4">Transparent Pricing</h2>
-              <p className="text-slate-600">Start free and upgrade when you're serious about the climb.</p>
-            </div>
+        {/* Trusted By Section - Infinite Marquee */}
+        <section className="py-20 border-y border-slate-100 bg-slate-50/30 overflow-hidden">
+           <div className="max-w-[1240px] mx-auto px-6 mb-12 text-center">
+              <p className="text-[11px] font-black text-slate-400 uppercase tracking-[0.2em]">Professionals HIRED BY TOP COMPANIES</p>
+           </div>
+           
+           <div className="flex gap-12 whitespace-nowrap animate-marquee hover:[animation-play-state:paused] pointer-events-none select-none">
+              {[...Array(2)].map((_, i) => (
+                <div key={i} className="flex gap-24 items-center justify-around min-w-full italic text-3xl md:text-5xl font-black text-slate-200 uppercase tracking-tighter transition-all">
+                  <span className="hover:text-slate-400">KFC</span>
+                  <span className="hover:text-slate-400">NASA</span>
+                  <span className="hover:text-slate-400">Apple</span>
+                  <span className="hover:text-slate-400">Harvard</span>
+                  <span className="hover:text-slate-400">Unilever</span>
+                  <span className="hover:text-slate-400">Pepsi</span>
+                  <span className="hover:text-slate-400">Google</span>
+                  <span className="hover:text-slate-400">Coca-Cola</span>
+                  <span className="hover:text-slate-400">Amazon</span>
+                  <span className="hover:text-slate-400">Nike</span>
+                </div>
+              ))}
+           </div>
+        </section>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-              {/* Free Plan */}
-              <div className="bg-white p-10 rounded-card border border-slate-200 flex flex-col items-center">
-                <span className="text-slate-500 font-bold text-sm mb-4 uppercase tracking-[0.1em]">Free Plan</span>
-                <div className="text-5xl font-extrabold text-slate-900 mb-8">$0<span className="text-lg text-slate-400 font-medium">/forever</span></div>
-                <ul className="space-y-4 mb-10 w-full">
-                  {[ '3 Analyses per month', 'Basic match score', 'Keyword identification', 'Community support' ].map(f => (
-                    <li key={f} className="flex items-center gap-3 text-slate-600 text-[15px]">
-                      <CheckCircle2 className="w-5 h-5 text-slate-300" /> {f}
-                    </li>
-                  ))}
-                </ul>
-                <Link to="/auth" className="w-full h-12 border-2 border-slate-200 text-slate-900 font-bold rounded-btn flex items-center justify-center hover:bg-slate-50 transition-all">
-                  Get started
-                </Link>
+        {/* Testimonials - Refined Grid */}
+        <section id="testimonials" className="py-24 md:py-32 bg-white">
+          <div className="max-w-[1240px] mx-auto px-6">
+            <div className="flex flex-col md:flex-row items-end justify-between gap-10 mb-20">
+              <div className="max-w-xl space-y-4">
+                <div className="inline-block px-4 py-1.5 bg-indigo-50 text-indigo-600 rounded-full text-[10px] font-black uppercase tracking-widest border border-indigo-100">Success Stories</div>
+                <h2 className="text-4xl md:text-5xl font-black text-slate-900 tracking-tight leading-tight">Hear it from our successful members</h2>
               </div>
-
-              {/* Pro Plan */}
-              <div className="bg-slate-900 p-[2px] rounded-card relative group transition-transform hover:scale-[1.02] duration-300 shadow-2xl">
-                {/* Gradient Border Trick */}
-                <div className="absolute inset-0 bg-gradient-gold rounded-card opacity-100" />
-                <div className="bg-slate-900 rounded-card p-10 relative z-10 flex flex-col items-center h-full">
-                  <div className="absolute top-4 right-4 bg-amber-500 text-white text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-widest animate-pulse">Most Popular</div>
-                  <span className="text-slate-400 font-bold text-sm mb-4 uppercase tracking-[0.1em]">Pro Plan</span>
-                  <div className="text-5xl font-extrabold text-white mb-8">$19<span className="text-lg text-slate-500 font-medium">/mo</span></div>
-                  <ul className="space-y-4 mb-10 w-full">
-                    {[ 'Unlimited AI analyses', 'Priority Gemini 1.5 Pro access', 'AI Bullet rewriting', 'Direct PDF downloads', 'Priority human support' ].map(f => (
-                      <li key={f} className="flex items-center gap-3 text-white text-[15px]">
-                        <CheckCircle2 className="w-5 h-5 text-emerald-500" /> {f}
-                      </li>
-                    ))}
-                  </ul>
-                  <Link to="/auth" className="w-full h-12 bg-gradient-gold text-white font-bold rounded-btn flex items-center justify-center shadow-lg transition-transform active:scale-95">
-                    Upgrade to Pro <ArrowRight className="w-4 h-4 ml-2" />
-                  </Link>
+              <div className="flex items-center gap-4 p-6 bg-slate-50 rounded-[32px] border border-slate-100 shadow-inner">
+                <div className="flex -space-x-3">
+                   {[...Array(4)].map((_, i) => (
+                     <div key={i} className="w-10 h-10 rounded-full border-2 border-white bg-slate-200" />
+                   ))}
+                </div>
+                <div>
+                   <div className="text-lg font-black text-slate-900">48,000+</div>
+                   <div className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Active Members</div>
                 </div>
               </div>
             </div>
-          </div>
-        </section>
 
-        {/* CTA Section */}
-        <section className="py-32 px-6">
-          <div className="max-w-[1200px] mx-auto bg-slate-900 rounded-[32px] p-12 md:p-24 text-center relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-purple-600/20 rounded-full blur-[100px] pointer-events-none translate-x-[50%] translate-y-[-50%]" />
-            <div className="relative z-10 flex flex-col items-center">
-              <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-8 leading-tight">Ready to transform your<br/>application strategy?</h1>
-              <p className="text-slate-400 text-lg mb-12 max-w-xl">Join thousand of professionals and get your AI-powered resume review today.</p>
-              <Link 
-                to="/auth" 
-                className="px-10 h-14 bg-gradient-primary text-white text-[17px] font-bold rounded-btn flex items-center gap-2 shadow-button hover:scale-[1.02] active:scale-[0.98] transition-all"
-              >
-                Start for free today <ArrowRight className="w-6 h-6" />
-              </Link>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {[
+                { name: 'Sarah Jenkins', role: 'SWE @ Google', text: '"Identified missing context in my distributed systems experience. Got the interview within 48 hours."' },
+                { name: 'Michael Klein', role: 'Product @ Stripe', text: '"The metric-based bullet point rewriter transformed my profile from flat to high-impact instantly."' },
+                { name: 'Alex Thompson', role: 'Design Lead @ Adobe', text: '"The most professional tool I\'ve ever used. The AI feedback is constructive, accurate, and actionable."' }
+              ].map((t, idx) => (
+                <div key={idx} className="bg-white border border-slate-100 p-10 rounded-[40px] flex flex-col justify-between hover:shadow-premium transition-all duration-500 hover:-translate-y-2 group">
+                  <div className="space-y-6">
+                    <div className="flex text-amber-400 gap-0.5">
+                       {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 fill-amber-400" />)}
+                    </div>
+                    <p className="text-slate-700 text-lg leading-relaxed font-bold italic">
+                       {t.text}
+                    </p>
+                  </div>
+                  <div className="mt-12 pt-8 border-t border-slate-50 flex items-center gap-4">
+                     <div className="w-12 h-12 rounded-2xl bg-indigo-50 flex items-center justify-center text-indigo-600 font-black shadow-sm group-hover:scale-110 transition-transform">
+                        {t.name.split(' ').map(n=>n[0]).join('')}
+                     </div>
+                     <div>
+                        <div className="text-[15px] font-black text-slate-900">{t.name}</div>
+                        <div className="text-xs font-bold text-slate-400 uppercase tracking-widest">{t.role}</div>
+                     </div>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </section>
+
+        {/* Pricing Section replacing the final CTA */}
+        <PricingSection />
       </main>
 
-      {/* Footer */}
-      <footer className="bg-slate-900 border-t border-slate-800 pt-20 pb-10 px-8">
-        <div className="max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 mb-20">
-          <div className="col-span-1 md:col-span-2">
-            <div className="flex items-center gap-2 mb-6">
-              <div className="w-8 h-8 rounded-lg bg-gradient-primary flex items-center justify-center">
-                <Sparkles className="w-5 h-5 text-white" />
-              </div>
-              <span className="text-xl font-bold text-white tracking-tight">ResumeMatch</span>
+      {/* Footer - Modern & Clean */}
+      <footer className="bg-white border-t border-slate-200 pt-24 pb-12 px-8">
+        <div className="max-w-[1240px] mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-20 mb-20">
+          <div className="md:col-span-4 space-y-8">
+            <div className="flex items-center gap-3">
+               <div className="w-10 h-10 rounded-xl bg-gradient-primary flex items-center justify-center shadow-lg">
+                  <Sparkles className="w-5.5 h-5.5 text-white" />
+               </div>
+               <span className="text-2xl font-black text-slate-900">ResumeMatch</span>
             </div>
-            <p className="text-slate-500 max-w-sm leading-relaxed">
-              Empowering job seekers with state-of-the-art AI editorial intelligence to beat the ATS and land dream roles.
+            <p className="text-slate-500 font-medium leading-relaxed">
+              Precision AI tools for the modern career journey. We help you translate your experience into the metrics recruiters search for.
             </p>
           </div>
-          <div>
-            <h4 className="text-white font-bold mb-6">Product</h4>
-            <ul className="space-y-4 text-slate-500 text-sm font-medium">
-               <li><a href="#" className="hover:text-white transition-colors">Features</a></li>
-               <li><a href="#" className="hover:text-white transition-colors">Pricing</a></li>
-               <li><a href="#" className="hover:text-white transition-colors">AI Guide</a></li>
+          
+          <div className="md:col-span-2 space-y-6">
+            <h4 className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">Product</h4>
+            <ul className="space-y-4 text-[14px] font-bold text-slate-900">
+               <li><a href="#" className="hover:text-indigo-600 transition-colors">Features</a></li>
+               <li><a href="#" className="hover:text-indigo-600 transition-colors">Career Hub</a></li>
+               <li><a href="#" className="hover:text-indigo-600 transition-colors">Pricing</a></li>
             </ul>
           </div>
-          <div>
-            <h4 className="text-white font-bold mb-6">Legal</h4>
-            <ul className="space-y-4 text-slate-500 text-sm font-medium">
-               <li><a href="#" className="hover:text-white transition-colors">Privacy Policy</a></li>
-               <li><a href="#" className="hover:text-white transition-colors">Terms of Service</a></li>
-               <li><a href="#" className="hover:text-white transition-colors">GDPR</a></li>
+          
+          <div className="md:col-span-2 space-y-6">
+            <h4 className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">Company</h4>
+            <ul className="space-y-4 text-[14px] font-bold text-slate-900">
+               <li><a href="#" className="hover:text-indigo-600 transition-colors">Success Stories</a></li>
+               <li><a href="#" className="hover:text-indigo-600 transition-colors">Privacy</a></li>
+               <li><a href="#" className="hover:text-indigo-600 transition-colors">Terms</a></li>
             </ul>
+          </div>
+
+          <div className="md:col-span-4 space-y-6">
+             <h4 className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">Contact</h4>
+             <div className="p-6 bg-slate-50 border border-slate-200/60 rounded-[28px] space-y-4">
+                <div className="flex items-center gap-3 text-slate-900 font-bold text-[14px]">
+                   <Mail className="w-4 h-4 text-slate-400" /> support@resumematch.ai
+                </div>
+                <p className="text-[12px] text-slate-500 font-medium">Have questions? Our support team is here 24/7 for our Pro members.</p>
+             </div>
           </div>
         </div>
-        <div className="max-w-[1200px] mx-auto flex flex-col md:flex-row items-center justify-between gap-6 pt-10 border-t border-slate-800">
-           <div className="text-slate-600 text-[13px] font-medium">© 2024 ResumeMatch AI. All rights reserved.</div>
-           <div className="bg-slate-800 px-4 py-2 rounded-pill border border-slate-700 flex items-center gap-2">
-              <span className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" />
-              <span className="text-slate-300 text-[11px] font-bold tracking-widest uppercase">System Operational</span>
+        
+        <div className="max-w-[1240px] mx-auto pt-12 border-t border-slate-100 flex flex-col md:flex-row items-center justify-between gap-6">
+           <div className="text-[13px] font-bold text-slate-400">© 2024 ResumeMatch AI. Precision Career Intelligence.</div>
+           <div className="flex items-center gap-8">
+              <a href="#" className="text-slate-400 hover:text-slate-900 transition-colors shadow-sm"><Globe className="w-5 h-5" /></a>
+              <a href="#" className="text-slate-400 hover:text-slate-900 transition-colors shadow-sm"><Linkedin className="w-5 h-5" /></a>
            </div>
         </div>
       </footer>
