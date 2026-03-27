@@ -3,7 +3,8 @@ CREATE TABLE resumes (
   id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
   user_id UUID REFERENCES auth.users(id) ON DELETE CASCADE NOT NULL,
   file_path TEXT NOT NULL,
-  filename TEXT NOT NULL,
+  name TEXT NOT NULL, -- Renamed from 'filename'
+  size BIGINT DEFAULT 0, -- Added column
   created_at TIMESTAMPTZ DEFAULT now()
 );
 

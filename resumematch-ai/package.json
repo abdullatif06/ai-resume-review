@@ -11,13 +11,16 @@
   },
   "dependencies": {
     "@google/generative-ai": "^0.21.0",
-    "@supabase/supabase-js": "^2.45.6",
+    "@supabase/supabase-js": "^2.100.0",
+    "clsx": "^2.1.1",
+    "html2pdf.js": "^0.14.0",
     "lucide-react": "^0.453.0",
-    "pdfjs-dist": "^4.7.76",
+    "pdfjs-dist": "^4.10.38",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-dropzone": "^14.2.10",
-    "react-router-dom": "^6.27.0"
+    "react-dropzone": "^14.4.1",
+    "react-router-dom": "^6.30.3",
+    "tailwind-merge": "^3.5.0"
   },
   "devDependencies": {
     "@types/react": "^18.3.11",

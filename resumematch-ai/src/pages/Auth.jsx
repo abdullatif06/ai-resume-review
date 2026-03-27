@@ -2,9 +2,8 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../hooks/useAuth';
-import { FileText, Eye, EyeOff, Loader2 } from 'lucide-react';
+import { Sparkles, Eye, EyeOff, Loader2 } from 'lucide-react';
 
-// Authentication page handling Google OAuth and Email/Password Sign in/up
 export default function Auth() {
   const navigate = useNavigate();
   const { user } = useAuth();
@@ -16,7 +15,6 @@ export default function Auth() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  // Redirect to dashboard if already logged in
   useEffect(() => {
     if (user) {
       navigate('/dashboard', { replace: true });
@@ -65,134 +63,117 @@ export default function Auth() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col items-center bg-surface pt-16 px-4">
-      {/* Logo */}
-      <div className="flex items-center gap-2 mb-6">
-        <FileText className="w-7 h-7 text-primary fill-primary" />
-        <span className="text-xl font-bold text-gray-900 tracking-tight">ResumeMatch AI</span>
-      </div>
-      
-      {/* Title */}
-      <h1 className="text-3xl font-medium text-gray-900 mb-8 tracking-tight">
-        {isSignUp ? 'Create your account' : 'Welcome back'}
-      </h1>
+    <div className="min-h-screen relative flex flex-col items-center justify-center bg-canvas px-4 overflow-hidden">
+      <div className="absolute top-[-100px] right-[-100px] w-[500px] h-[500px] bg-purple-600/10 rounded-full blur-[100px] pointer-events-none" />
 
-      {/* Auth Card */}
-      <div className="bg-white p-8 rounded-card border border-gray-200 w-full max-w-[440px]">
-        {/* Google Button */}
-        <button 
-          onClick={handleGoogleSignIn}
-          disabled={loading}
-          className="w-full flex items-center justify-center gap-3 py-[10px] border border-gray-300 rounded-pill hover:bg-gray-50 transition-colors text-sm font-medium text-gray-700 disabled:opacity-50"
-        >
-          <svg className="w-5 h-5" viewBox="0 0 24 24">
-            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
-            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
-            <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
-            <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
-          </svg>
-          Sign in with Google
-        </button>
-
-        {/* Divider */}
-        <div className="relative my-8">
-          <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-gray-200"></div>
+      <div className="w-full max-w-[440px] z-10 animate-fade-in mt-10 mb-20">
+        <div className="flex flex-col items-center mb-8 md:mb-10">
+          <div className="w-10 h-10 md:w-12 md:h-12 rounded-xl bg-gradient-primary flex items-center justify-center mb-4 md:mb-6 shadow-button">
+            <Sparkles className="w-5 h-5 md:w-6 md:h-6 text-white" />
           </div>
-          <div className="relative flex justify-center text-xs">
-            <span className="bg-white px-4 text-gray-500 uppercase tracking-widest font-medium">OR</span>
-          </div>
+          <h1 className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">
+            {isSignUp ? 'Create account' : 'Welcome back'}
+          </h1>
+          <p className="text-slate-500 mt-2 text-sm md:text-[15px] text-center">
+            {isSignUp ? 'Join thousands of job seekers today' : 'Continue your career journey'}
+          </p>
         </div>
 
-        {/* Email Form */}
-        <form onSubmit={handleEmailAuth} className="space-y-5">
-          <div>
-            <label className="block text-sm text-gray-700 mb-1.5 font-medium">Email Address</label>
-            <input 
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="name@company.com"
-              className="w-full px-4 py-3 bg-surface border-none rounded-input text-sm text-gray-900 placeholder-gray-400 focus:ring-2 focus:ring-primary outline-none"
-              required
-            />
+        <div className="bg-white p-6 md:p-10 rounded-[24px] border border-slate-200 shadow-premium">
+          <div className="space-y-3">
+            <button 
+              onClick={handleGoogleSignIn}
+              disabled={loading}
+              className="w-full flex items-center justify-center gap-3 h-12 border border-slate-200 rounded-btn bg-white hover:bg-slate-50 hover:border-slate-300 transition-all text-[14px] font-bold text-slate-700 disabled:opacity-50 active:scale-[0.98]"
+            >
+              <svg className="w-5 h-5" viewBox="0 0 24 24">
+                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+              </svg>
+              <span>{isSignUp ? 'Sign up' : 'Sign in'} with Google</span>
+            </button>
           </div>
 
-          <div>
-            <div className="flex justify-between items-center mb-1.5">
-              <label className="block text-sm text-gray-700 font-medium">Password</label>
-              {!isSignUp && (
-                <a href="#" className="text-xs text-primary font-medium hover:underline">FORGOT?</a>
-              )}
+          <div className="relative my-6 md:my-8 text-center">
+            <div className="absolute inset-0 flex items-center">
+              <div className="w-full border-t border-slate-100"></div>
             </div>
-            <div className="relative">
+            <div className="relative flex justify-center text-[10px] md:text-[11px]">
+              <span className="bg-white px-4 text-slate-400 font-bold uppercase tracking-widest">or email account</span>
+            </div>
+          </div>
+
+          <form onSubmit={handleEmailAuth} className="space-y-5 md:space-y-6">
+            <div>
+              <label className="block text-[11px] md:text-[12px] font-bold text-slate-600 uppercase tracking-wider mb-2">Email Address</label>
               <input 
-                type={showPassword ? "text" : "password"}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••"
-                className="w-full px-4 py-3 pr-10 bg-surface border-none rounded-input text-sm text-gray-900 placeholder-gray-400 focus:ring-2 focus:ring-primary outline-none tracking-widest"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="name@company.com"
+                className="w-full h-12 px-4 bg-canvas border border-slate-200 rounded-input text-[14px] text-slate-900 placeholder-slate-400 focus:outline-none focus:border-purple-600 focus:ring-4 focus:ring-purple-600/10 transition-all font-medium"
                 required
               />
-              <button 
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
-              >
-                {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
-              </button>
             </div>
+
+            <div>
+              <div className="flex justify-between items-center mb-2">
+                <label className="block text-[11px] md:text-[12px] font-bold text-slate-600 uppercase tracking-wider">Password</label>
+                {!isSignUp && (
+                  <button type="button" className="text-[11px] md:text-[12px] font-bold text-purple-600 hover:text-purple-700 transition-colors uppercase tracking-wider">Forgot?</button>
+                )}
+              </div>
+              <div className="relative">
+                <input 
+                  type={showPassword ? "text" : "password"}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="••••••••"
+                  className="w-full h-12 px-4 pr-12 bg-canvas border border-slate-200 rounded-input text-[14px] text-slate-900 placeholder-slate-400 focus:outline-none focus:border-purple-600 focus:ring-4 focus:ring-purple-600/10 transition-all font-medium"
+                  required
+                />
+                <button 
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors h-full flex items-center"
+                >
+                  {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                </button>
+              </div>
+            </div>
+
+            {error && (
+              <div className="text-[13px] font-bold text-coral-600 bg-coral-50 p-4 rounded-input border border-coral-100">
+                {error}
+              </div>
+            )}
+
+            <button 
+              type="submit"
+              disabled={loading}
+              className="w-full h-12 md:h-13 bg-gradient-primary text-white rounded-btn font-bold text-[15px] shadow-button hover:brightness-110 transition-all flex items-center justify-center gap-2 disabled:opacity-70 active:scale-[0.98]"
+            >
+              {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : (isSignUp ? 'Create account' : 'Sign in')}
+            </button>
+          </form>
+
+          <div className="mt-6 md:mt-8 pt-6 md:pt-8 border-t border-slate-100 text-center text-[10px] md:text-[11px] font-black uppercase tracking-widest text-slate-400">
+            {isSignUp ? "Joined already?" : "New to us?"}{' '}
+            <button 
+              onClick={() => { setIsSignUp(!isSignUp); setError(null); }}
+              className="text-indigo-600 hover:text-indigo-700 transition-colors bg-transparent ml-1 font-black"
+            >
+              {isSignUp ? 'Login here' : 'Join now'}
+            </button>
           </div>
-
-          {error && (
-            <div className="text-sm text-danger mt-2 bg-danger/10 p-3 rounded-input">
-              {error}
-            </div>
-          )}
-
-          <button 
-            type="submit"
-            disabled={loading}
-            className="w-full h-[44px] mt-2 bg-primary text-white rounded-[12px] font-medium hover:bg-primary-dark transition-colors flex items-center justify-center gap-2 disabled:opacity-70"
-          >
-            {loading && <Loader2 className="w-4 h-4 animate-spin" />}
-            {isSignUp ? 'Sign up' : 'Sign in'}
-          </button>
-        </form>
-
-        {/* Toggle */}
-        <div className="mt-8 text-center text-sm text-gray-600">
-          {isSignUp ? "Already have an account?" : "Don't have an account?"}{' '}
-          <button 
-            onClick={() => { setIsSignUp(!isSignUp); setError(null); }}
-            className="text-gray-900 font-semibold hover:underline bg-transparent"
-          >
-            {isSignUp ? 'Sign in' : 'Sign up'}
-          </button>
         </div>
       </div>
 
-      {/* Footer text */}
-      <p className="mt-12 text-xs font-medium text-gray-500 uppercase tracking-widest text-center max-w-sm mx-auto leading-relaxed">
-        Used by professionals at the world's leading editorial frameworks and precision-driven industries.
+      <p className="mt-12 text-[11px] font-bold text-slate-400 uppercase tracking-[0.2em] text-center max-w-sm relative z-10 leading-loose">
+        Powered by Gemini Pro • High precision editorial framework
       </p>
-
-      {/* Bottom links */}
-      <footer className="mt-auto py-8 w-full">
-        <div className="flex flex-col items-center gap-4 text-xs font-semibold text-gray-400 uppercase tracking-wider">
-          <div className="flex items-center gap-2 mb-2 text-primary fill-primary">
-            <span className="capitalize text-sm font-bold tracking-tight">ResumeMatch AI</span>
-          </div>
-          <div className="flex gap-6">
-            <a href="#" className="hover:text-gray-600 transition-colors">Privacy Policy</a>
-            <a href="#" className="hover:text-gray-600 transition-colors">Terms of Service</a>
-            <a href="#" className="hover:text-gray-600 transition-colors">Support</a>
-          </div>
-          <div className="text-gray-400 mt-2 font-medium">
-            © 2024 ResumeMatch AI. Precision editorial framework.
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }

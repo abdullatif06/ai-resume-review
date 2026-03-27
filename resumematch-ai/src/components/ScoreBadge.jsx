@@ -1,23 +1,13 @@
-import React from 'react';
-
 export default function ScoreBadge({ score, className = '' }) {
-  let bgColor = '';
-  let textColor = '';
-
-  if (score >= 80) {
-    bgColor = 'bg-[#E1F5EE]';
-    textColor = 'text-[#085041]';
-  } else if (score >= 50) {
-    bgColor = 'bg-[#FAEEDA]';
-    textColor = 'text-[#633806]';
-  } else {
-    bgColor = 'bg-[#FCEBEB]';
-    textColor = 'text-[#791F1F]';
-  }
+  const getStyles = (score) => {
+    if (score >= 80) return 'bg-emerald-100 text-emerald-600 border-emerald-500/20';
+    if (score >= 50) return 'bg-amber-100 text-amber-600 border-amber-500/20';
+    return 'bg-coral-100 text-coral-600 border-coral-500/20';
+  };
 
   return (
-    <span className={`inline-flex items-center justify-center px-3 py-1 rounded-pill text-xs font-semibold tracking-wide ${bgColor} ${textColor} ${className}`}>
+    <div className={`px-3 py-1 rounded-pill text-xs font-bold border ${getStyles(score)} ${className}`}>
       {score}% Match
-    </span>
+    </div>
   );
 }

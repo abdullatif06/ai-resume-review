@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Copy, Check } from 'lucide-react';
+import { Copy, Check, Sparkles, MoveRight } from 'lucide-react';
 
 export default function DiffCard({ original, rewritten }) {
   const [copied, setCopied] = useState(false);
@@ -15,26 +15,46 @@ export default function DiffCard({ original, rewritten }) {
   };
 
   return (
-    <div className="flex flex-col gap-[2px] mb-6 shadow-sm rounded-r-card overflow-hidden">
-      {/* Before */}
-      <div className="bg-[#FFF5F5] border-l-[3px] border-[#E53935] p-5">
-        <div className="text-[10px] font-bold text-[#E53935] uppercase tracking-wider mb-2">Before</div>
-        <p className="text-[14px] text-gray-800 leading-relaxed font-medium">{original}</p>
-      </div>
-      
-      {/* After */}
-      <div className="bg-[#F0FDF4] border-l-[3px] border-[#1D9E75] p-5 relative group">
-        <div className="flex justify-between items-start mb-2">
-          <div className="text-[10px] font-bold text-[#1D9E75] uppercase tracking-wider">After</div>
-          <button 
-            onClick={handleCopy}
-            className="text-gray-400 hover:text-[#1D9E75] transition-colors bg-white p-1.5 rounded-md shadow-sm opacity-0 group-hover:opacity-100 focus:opacity-100 absolute top-4 right-4"
-            title="Copy rewritten bullet"
-          >
-            {copied ? <Check className="w-4 h-4 text-[#1D9E75]" /> : <Copy className="w-4 h-4" />}
-          </button>
+    <div className="bg-white rounded-[20px] md:rounded-card border border-slate-200 shadow-premium overflow-hidden group">
+      <div className="flex flex-col md:flex-row">
+        {/* Original */}
+        <div className="flex-1 p-5 md:p-6 bg-canvas border-b md:border-b-0 md:border-r border-slate-100">
+          <div className="flex items-center gap-2 mb-3 md:mb-4">
+            <div className="w-2 h-2 rounded-full bg-slate-400" />
+            <span className="text-[9px] md:text-[11px] font-black text-slate-400 uppercase tracking-widest">Original Phrase</span>
+          </div>
+          <p className="text-[13px] md:text-[14px] text-slate-600 leading-relaxed font-medium">
+            {original}
+          </p>
         </div>
-        <p className="text-[14px] text-gray-800 leading-relaxed font-medium pr-8">{rewritten}</p>
+
+        {/* Arrow (Desktop) */}
+        <div className="hidden md:flex items-center justify-center px-2 bg-white relative z-10 -mx-4 group-hover:scale-110 transition-transform">
+           <div className="w-8 h-8 rounded-full bg-white border border-slate-100 flex items-center justify-center shadow-sm">
+              <MoveRight className="w-4 h-4 text-indigo-600" />
+           </div>
+        </div>
+
+        {/* Rewritten */}
+        <div className="flex-1 p-5 md:p-6 relative bg-white">
+          <div className="flex items-center justify-between mb-3 md:mb-4">
+            <div className="flex items-center gap-2">
+              <div className="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]" />
+              <span className="text-[9px] md:text-[11px] font-black text-emerald-600 uppercase tracking-widest">Optimized Bullet</span>
+            </div>
+            <button 
+              onClick={handleCopy}
+              className="p-2 h-9 w-9 md:h-8 md:w-8 rounded-lg bg-canvas text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 transition-all active:scale-95 flex items-center justify-center"
+              title="Copy to clipboard"
+            >
+              {copied ? <Check className="w-4 h-4 text-emerald-500" /> : <Copy className="w-4 h-4" />}
+            </button>
+          </div>
+          <p className="text-[13px] md:text-[14px] text-slate-900 leading-relaxed font-bold">
+            {rewritten}
+          </p>
+          <Sparkles className="absolute bottom-4 right-4 w-4 h-4 text-indigo-200 opacity-0 group-hover:opacity-100 transition-opacity" />
+        </div>
       </div>
     </div>
   );

@@ -32,5 +32,42 @@ export function useAnalyses() {
     fetchAnalyses();
   }, [user]);
 
-  return { analyses, loading, error };
+  const deleteAnalysis = async (analysisId) => {
+    try {
+      const { error } = await supabase
+        .from('analyses')
+        .delete()
+        .eq('id', analysisId);
+
+      if (error) throw error;
+
+      // Update local state
+      setAnalyses(prev => prev.filter(a => a.id !== analysisId));
+      return { success: true };
+    } catch (err) {
+      console.error('Delete failed:', err.message);
+      return { success: false, error: err.message };
+    }
+  };
+
+  const clearAllAnalyses = async () => {
+    try {
+      if (!user) return { success: false, error: 'Not authenticated' };
+
+      const { error: dbError } = await supabase
+        .from('analyses')
+        .delete()
+        .eq('user_id', user.id);
+
+      if (dbError) throw dbError;
+
+      setAnalyses([]);
+      return { success: true };
+    } catch (err) {
+      console.error('Clear all failed:', err.message);
+      return { success: false, error: err.message };
+    }
+  };
+
+  return { analyses, loading, error, deleteAnalysis, clearAllAnalyses };
 }
