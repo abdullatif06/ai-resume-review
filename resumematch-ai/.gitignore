@@ -16,6 +16,11 @@ temp
 tmp
 .vscode
 .idea
-.gemini
 .antigravity
 brain
+.gemini
+# Other AI/Agent tools
+.agents
+.agent
+_agents
+_agent
